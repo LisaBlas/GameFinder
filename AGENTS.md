@@ -117,7 +117,7 @@ Server-rendered landing pages exist at `/best/:slug` and `/games-like/:slug`. Co
 - Remote: `origin` = github.com/LisaBlas/GameFinder. Branch: `main`.
 - Push: only when I ask. Render deploys `main` automatically, so a push to `main` is a prod deploy.
 - Restart: none (no VPS service).
-- Preview: `preview-runner` already serves GameFinder branches at `p1`/`p2.preview.blasalviz.com` (Basic Auth). It starts from a Trello card (`POST :8009/previews`, 24-hex card id). Check UI changes there before merging to `main`.
+- Preview: run `~/services/slack/venv/bin/python ~/services/slack/preview_runner/preview_cli.py start ~/projects/GameFinder [branch]` (commit first; it builds the last commit). URL is `p1`/`p2.preview.blasalviz.com` (Basic Auth); stop with `stop`. Check UI changes there before merging to `main`.
 
 ## Git
 - Branch: work on `main` or feature branches.
