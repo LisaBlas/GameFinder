@@ -145,9 +145,10 @@ Primary state:
 
 ## SEO Architecture
 
-Server-rendered intent pages live at `/best/:slug` and `/games-like/:slug` —
-crawlable HTML, no React required. They are registered in `server/routes.ts`
-**before** the SPA fallback so Express handles them directly.
+Server-rendered intent pages live at `/best/:slug` and `/games-like/:slug`, and
+the static `/about` page describes the product — all are crawlable HTML with no
+React required. They are registered in `server/routes.ts` **before** the SPA
+fallback so Express handles them directly.
 
 Key files:
 - `server/seoPages.ts` — exports the final `SEO_PAGES` / `SEO_PAGE_MAP` for
@@ -166,6 +167,9 @@ Key files:
   fallback if both sources fail. The pages reuse the app's physical relic art
   through the cacheable `/seo-assets/*` static route. The renderer also owns
   the matching fantasy 404 page and `/sitemap.xml`.
+- `server/aboutRenderer.ts` — renders the static `/about` page, including its
+  key facts and FAQ JSON-LD. It shares `server/seoStyles.ts` with the intent
+  pages; `/about` is included by `renderSitemap()` but has no game-cache row.
 - `server/db.ts` — Neon/Drizzle connection. Returns `null` if `DATABASE_URL`
   is unset; SEO pages degrade gracefully (render without game listings).
 - `server/scripts/refreshSeoCache.ts` — iterates all SEO pages, calls IGDB

@@ -5,6 +5,11 @@ than 7 days.
 
 ## 2026-10-15
 
+- Documentation maintenance: added the live static `/about` route to the
+  durable SEO descriptions and sitemap invariant; updated the completed
+  discovery-backlog wording to the current Hidden craft behavior; archived
+  stale map-proposal completion status in favor of the current architecture
+  reference.
 - Added server-rendered `/about` (`server/aboutRenderer.ts`): eight sections,
   a `<table>` of key facts, FAQ with matching FAQPage JSON-LD, and a sitemap
   entry. The relic CSS moved out of `seoRenderer.ts` into `server/seoStyles.ts`

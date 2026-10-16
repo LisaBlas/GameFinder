@@ -69,7 +69,9 @@ That directly reinforces GameFinder’s real differentiator: constructing precis
 
 ## Animation system
 
-The main technical change is to stop remounting the complete SVG in [KeywordMap.tsx](C:\Users\alviz\Desktop\gamefinder\client\src\components\KeywordMap.tsx) and animate graph entities by stable identity.
+The main technical change is to stop remounting the complete SVG in
+`client/src/components/KeywordMap.tsx` and animate graph entities by stable
+identity.
 
 ### 1. Persistent graph scene
 
@@ -184,7 +186,8 @@ useMapSwipe()              mobile swipe gesture
 useMapKeyboardNav()        spatial keyboard navigation
 ```
 
-The pure graph builder in [keywordMap.ts](C:\Users\alviz\Desktop\gamefinder\client\src\lib\keywordMap.ts) should remain framework-independent and testable.
+The pure graph builder in `client/src/lib/keywordMap.ts` should remain
+framework-independent and testable.
 
 ## Better layout engine
 
@@ -344,7 +347,8 @@ This preserves spectacle without turning the experience into tiny, inaccessible 
 
 ### Phase 1 — Premium transition foundation
 
-Status: done (2026-10-07) — see `keywordMapMotion.ts` and its tests.
+Historical scope; the current implementation is documented in
+`docs/ARCHITECTURE.md`.
 
 - Keep SVG and Framer Motion.
 - Replace full-scene remounting with keyed node/edge presence.
@@ -357,25 +361,21 @@ This produces the biggest perceived improvement with no new dependency.
 
 ### Phase 2 — Camera and robust layout
 
-Status: done (2026-10-07) — `keywordMapLayout.ts`, `useMapHistory`,
-`KeywordMapScene.tsx`, `KeywordMapSheet.tsx` (the sheet was removed
-2026-10-10: the mobile map is now the Build view itself). No camera/pan-zoom
-hook exists or is planned — automatic framing instead renders the fixed
-layout 1:1 in viewport coordinates (see `docs/ARCHITECTURE.md`). Not done:
-pinch-zoom on mobile (doc marks it optional), press-and-hold radial menu.
+Historical scope; the current implementation is documented in
+`docs/ARCHITECTURE.md`. No camera/pan-zoom hook exists or is planned — the
+fixed layout renders 1:1 in viewport coordinates. Pinch-zoom remains optional
+in this proposal; there is no active plan for it.
 
 - Add responsive viewport coordinates.
 - Implement deterministic collision resolution.
-- Add automatic camera framing.
-- Add pan, zoom, keyboard navigation, and history-aware Back.
+- Add keyboard navigation and history-aware Back.
 - Build the dedicated mobile map.
 
 ### Phase 3 — Search intelligence
 
-Status: done (2026-10-07). Gaps: result-quality and engagement signals aren't
-collected yet (their weights are renormalised away); NPMI arrives with the
-next crawl (the script now emits it); no IndexedDB cache (HTTP cache covers
-repeat visits).
+Historical scope; current request flow is documented in
+`docs/ARCHITECTURE.md`. The proposal's result-quality and engagement signals
+are not documented as collected data.
 
 - Add result-count previews.
 - Introduce rarity-aware relationship scoring.
@@ -398,10 +398,8 @@ neutral), and 0-result keywords are dimmed instead of hidden.
 
 ### Phase 4 — Signature polish
 
-Status: done (2026-10-07). Discoveries are deliberately strict on the current
-data (7 of 388 curated keywords qualify); they widen automatically once the
-re-crawl emits NPMI/totals. Saved journeys are share links only (no saved
-list). Story cards ship as an empty editorial registry.
+Historical scope; current discovery behavior is documented in
+`docs/ARCHITECTURE.md` and `docs/MEMORY.md`.
 
 - Active-path energy pulses.
 - Category-specific environmental texture.

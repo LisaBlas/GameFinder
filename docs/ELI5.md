@@ -10,10 +10,10 @@ Two halves of the app:
 - **The React SPA** (`client/`) — the interactive keyword-picker and results
   browser most visitors use.
 - **Server-rendered SEO pages** (`server/seoRenderer.ts`, `/best/:slug` and
-  `/games-like/:slug`) —
-  plain crawlable HTML pages (no React) targeting specific search intents
-  ("best cozy farming games"), so Google can index curated lists directly.
-  This is the main organic-traffic driver.
+  `/games-like/:slug`) — plain crawlable HTML pages (no React) targeting
+  specific search intents ("best cozy farming games"), so Google can index
+  curated lists directly. This is the main organic-traffic driver. The static
+  `/about` page (`server/aboutRenderer.ts`) uses the same server-side style.
 
 Revenue path: game cards link out to official stores plus affiliate
 marketplaces (GamersGate, Instant Gaming, Eneba, Kinguin, and G2A) with

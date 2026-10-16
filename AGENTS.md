@@ -106,7 +106,15 @@ for full detail.
 
 
 ## SEO Pages
-Server-rendered landing pages exist at `/best/:slug` and `/games-like/:slug`. Configs live in `server/seoPages.ts`; renderer in `server/seoRenderer.ts`. Game listings (top 10 per page) are cached in Neon (`seo_page_cache`) and injected at render time — refresh via `npm run seo:refresh-cache` on the VPS. The sitemap is generated dynamically — do not edit `client/public/sitemap.xml`. See [docs/ARCHITECTURE.md](/home/blas/projects/GameFinder/docs/ARCHITECTURE.md) for full details.
+Server-rendered landing pages exist at `/best/:slug` and `/games-like/:slug`, plus
+the static `/about` page. Intent-page configs live in `server/seoPages.ts`; their
+renderer is `server/seoRenderer.ts`, while `server/aboutRenderer.ts` renders
+`/about`. Game listings (top 10 per intent page) are cached in Neon
+(`seo_page_cache`) and injected at render time — refresh via
+`npm run seo:refresh-cache` on the VPS. The sitemap is generated dynamically —
+do not edit `client/public/sitemap.xml`. See
+[docs/ARCHITECTURE.md](/home/blas/projects/GameFinder/docs/ARCHITECTURE.md) for
+full details.
 
 ## Verification Defaults
 - Documentation-only changes: re-read edited files and run lightweight presence/readability checks.
