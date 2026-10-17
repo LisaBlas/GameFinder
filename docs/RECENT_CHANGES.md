@@ -3,6 +3,13 @@
 Append what changed with date and a one-line summary. Prune entries older
 than 7 days.
 
+## 2026-10-17
+
+- Documentation maintenance: corrected the Wayfinder destination-state
+  description in `AGENTS.md` to match its live renderer, and pruned the
+  expired 2026-10-09 change entry whose durable behavior is already recorded
+  in the core docs.
+
 ## 2026-10-15
 
 - Documentation maintenance: added the live static `/about` route to the
@@ -71,11 +78,6 @@ than 7 days.
   `useMapCamera` reference in `MAP_FEATURE.md` (no camera/pan-zoom hook
   exists); and replaced `AGENTS.md`'s stale "Roll"/"Uniques" card-deck
   description (removed 2026-10-10) with the current Wayfinder-only mode list.
-
-## 2026-10-09
-- Desktop "Need a spark?" view rebuilt (Reliquary, then replaced by the
-  Wayfinder: six bearings around a layered clockwork ring over the dimmed,
-  still-mounted map). `Wayfinder.tsx`, `wayfinder.css`, `split-wayfinder.py`.
 
 ## 2026-10-10
 - Mobile rebuilt on the desktop relic UI: one KeywordMap (thumb layout), the

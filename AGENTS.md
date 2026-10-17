@@ -84,7 +84,10 @@ for full detail.
   Wayfinder.
 - **Discovery architecture:** both breakpoints render the 6 modes as six clickable gem bearings in `Wayfinder` (`client/src/components/Wayfinder.tsx`), layered over a dimmed-but-mounted keyword map. The map's graph and chrome (including the selection pills, which live in the top map controls) recede/go inert, but the Search button floats above the Wayfinder itself (not dimmed, not inert) — see `docs/SYSTEM_INVARIANTS.md`. The top three gems are single-keyword rolls (Random, Popular, Unique); the bottom three are combination rolls (Unique Craft, Curated Craft, Hidden Craft). Icons sit inside the gems, with the mode name beside them. Display names and clockwise socket order live in `renderWayfinder` (`KeywordSection`). Types `RevealCard`, `RarityTier`, and `getRarity()` are exported from that lib — do not redefine them inline in `KeywordSection`.
 - **Adding a 7th mode:** add its ID to `RevealCard` (`client/src/lib/discoveryCards.ts`), write `applyXxx()` in `KeywordSection`, then add it to the Wayfinder bearings in `renderWayfinder` (six bearings are laid out on six sockets; a 7th needs chassis art and layout work).
-- **Card states:** `idle` (never pressed) → `unidentified` (pressed, search running, "Unidentified" overlay shows) → `revealed` (search done, rarity badge + content shown).
+- **Destination states:** `dormant` (no draw yet) → `charting` (a draw is
+  selected while its count resolves) → `found` (a nonzero count resolves with
+  a rarity), or `uncharted` for a zero-result draw. `Wayfinder.tsx` derives
+  these states; `KeywordSection` owns the draw and count request.
 - Future intent: save user searches/keyword combinations so strong community discoveries can feed Popular and Hidden craft. Not live yet — see `docs/MEMORY.md` item 4.
 - "Best crafts": keyword/filter combos with a low result count — treated as a signal for niche/unique game discovery.
 
