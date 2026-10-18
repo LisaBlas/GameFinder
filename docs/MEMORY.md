@@ -29,11 +29,11 @@ Durable decisions and context not derivable from source alone.
    below), and the uniques **Unique** / **Unique craft** — rare sequences that
    tend to surface very few results. (The old `DiscoveryCard` deck was
    removed 2026-10-10.)
-3. **Draw steps** — bearings show sequence progress like `1/7` instead of
-   remaining-count copy. Finite sequences wrap back to the first item instead
-   of locking; Random uses the infinity icon. `gamefinder_unique_limits`
-   records the last Unique / Unique craft draw — not a hard daily limit.
-   A destination is charted (count pending) then found (rarity by count).
+3. **Draw steps** — finite sequences wrap back to the first item instead of
+   locking; their progress is intentionally hidden in the Wayfinder.
+   `gamefinder_unique_limits` records the last Unique / Unique craft draw —
+   not a hard daily limit. A destination is charted (count pending) then found
+   (rarity by count).
    `RevealCard`, `RarityTier`, and `getRarity()` live in
    `client/src/lib/discoveryCards.ts`.
 4. **Future community search memory (planned)** — save user searches/keyword

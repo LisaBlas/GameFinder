@@ -113,7 +113,7 @@ Desktop:
   games share, curated keywords only, NPMI-preferred. Journeys
   (`lib/mapJourney.ts`): the map's own copy-link button was removed
   2026-10-09 (the search Share covers it); incoming `?map=` links are still taken
-  on load (desktop map or mobile sheet). Editorial story cards:
+  on load by the visible desktop or mobile map. Editorial story cards:
   `lib/keywordStories.ts` (empty registry). The graph data is frozen per
   centre and the current scene is held while the next slice loads, so late
   slices never re-plan a running transition.

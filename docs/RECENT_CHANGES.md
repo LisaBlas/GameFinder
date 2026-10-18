@@ -3,6 +3,11 @@
 Append what changed with date and a one-line summary. Prune entries older
 than 7 days.
 
+## 2026-10-18
+
+- Documentation maintenance: corrected stale Wayfinder progress and shared
+  map-link descriptions, and pruned the expired 2026-10-10 change entry.
+
 ## 2026-10-17
 
 - Documentation maintenance: corrected the Wayfinder destination-state
@@ -78,19 +83,3 @@ than 7 days.
   `useMapCamera` reference in `MAP_FEATURE.md` (no camera/pan-zoom hook
   exists); and replaced `AGENTS.md`'s stale "Roll"/"Uniques" card-deck
   description (removed 2026-10-10) with the current Wayfinder-only mode list.
-
-## 2026-10-10
-- Mobile rebuilt on the desktop relic UI: one KeywordMap (thumb layout), the
-  Wayfinder in a portrait layout, a Map view and a Results view with a relic
-  header, sockets at every width. Old mobile shelf/deck/sheet/drawer removed
-  with ~1.8k lines of dead CSS. Desktop taxonomy cards now render; path morphs
-  tween (no NaN); narrow-pane header no longer overflows.
-- Fixed: the floating Search button (and selection pills) were unreachable
-  (desktop: dimmed + `inert`; mobile: effectively invisible) while the
-  Wayfinder ("Need a spark?") was open, since a draw applies its filters
-  immediately and the old code made the whole map layer — overlays included —
-  recede and go inert as one unit. Split the recede/inert treatment onto two
-  new wrappers, `.kmap-viewport-content` (map scene) and `.kmap-map-chrome`
-  (toolbar/search lens/dock), and left the selection overlay out of both;
-  raised its z-index to 13 to clear `.kmap-spark-stage` (12). `KeywordMap.tsx`,
-  `App.css`.
