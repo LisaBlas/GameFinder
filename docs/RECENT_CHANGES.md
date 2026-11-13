@@ -83,3 +83,7 @@ than 7 days.
   `useMapCamera` reference in `MAP_FEATURE.md` (no camera/pan-zoom hook
   exists); and replaced `AGENTS.md`'s stale "Roll"/"Uniques" card-deck
   description (removed 2026-10-10) with the current Wayfinder-only mode list.
+
+## 2026-11-13
+
+- **[GameFinder] Define revenue/conversion threshold for "lean in" status**: Defined explicit revenue/conversion-rate threshold as gate to trigger deprioritization of GameFinder affiliate work. <!-- closeout:6a61fc88f3c973d4817b5078 -->
