@@ -20,3 +20,4 @@
 - 2026-09-25-work-on-trello-card-gamefinder-ship.md
 - 2026-10-11-currently-switching-from-the-map-to.md
 - 2026-10-12-i-d-like-to-explain-to-users.md
+- 2026-11-13-work-on-trello-card-summarize-kinguin.md
