@@ -111,3 +111,7 @@ Durable decisions and context not derivable from source alone.
   mechanics, mood, setting, style, and useful combinations that reveal games
   generic genre lists miss. Avoid weak "why X but not Y" examples unless the
   distinction teaches a real search/use-case difference.
+
+## Closed Tasks
+
+- **[GameFinder] Define revenue/conversion threshold for "lean in" status (2026-11-13)**: GameFinder affiliate 'lean in' status downgrades when documented revenue/conversion threshold is met; provides measurable review gate for next cycle. <!-- closeout:6a61fc88f3c973d4817b5078 -->
