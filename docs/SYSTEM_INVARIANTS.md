@@ -23,11 +23,12 @@ A left-expanding (right-column) card shifts by `translateX(calc(-50% - 0.5rem))`
 translate percentages resolve against the shell's own doubled width, not the
 slot, so `-100%` overshoots by a full column.
 
-## Game cache requires `DATABASE_URL` in two places
+## Persistent SEO cache requires `DATABASE_URL` in two places
 SEO pages read their game cache (`seo_page_cache`) on Render at request time,
 and the refresh script writes it on the VPS. `DATABASE_URL` must be set in
-both places or the cache silently goes stale/empty. Without it the app still
-works — pages just render with no game listings.
+both places to keep that persistent cache fresh. Without it, the SEO route
+uses a bounded six-hour in-memory IGDB fallback; it renders without game
+listings only if that fallback also fails.
 
 ## Filter hydration depends on `game-filters.json`
 Non-keyword filters (genre, theme, platform, mode, perspective) are stored in

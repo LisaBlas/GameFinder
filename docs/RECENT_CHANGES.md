@@ -3,6 +3,11 @@
 Append what changed with date and a one-line summary. Prune entries older
 than 7 days.
 
+## 2026-11-15
+
+- Documentation maintenance: corrected the SEO cache fallback behavior and
+  recorded the generated games-like page module and command.
+
 ## 2026-11-14
 
 - Documentation maintenance: pruned expired change-log entries and removed an

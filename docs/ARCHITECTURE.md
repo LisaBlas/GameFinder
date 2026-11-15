@@ -157,6 +157,9 @@ Key files:
   `MANUAL_SEO_PAGES` with generated entries from `server/generatedSeoPages.ts`.
 - `server/generatedSeoPages.ts` — generated SEO page configs. Regenerate with
   `npm run seo:generate-pages`; do not hand-edit the generated file.
+- `server/gamesLikePages.ts` — generated `/games-like/*` page configs.
+  Regenerate with `npm run seo:generate-like-pages`; do not hand-edit the
+  generated file.
 - `server/seoRenderer.ts` — renders full HTML for both SEO page routes.
   `renderSeoPage(page, games?)` accepts an optional `CachedGame[]` and renders
   a fantasy-styled field guide with compact filter plates in the ranked-results
@@ -171,7 +174,8 @@ Key files:
   key facts and FAQ JSON-LD. It shares `server/seoStyles.ts` with the intent
   pages; `/about` is included by `renderSitemap()` but has no game-cache row.
 - `server/db.ts` — Neon/Drizzle connection. Returns `null` if `DATABASE_URL`
-  is unset; SEO pages degrade gracefully (render without game listings).
+  is unset; the SEO route then uses its bounded, six-hour in-memory IGDB
+  fallback. It renders without game listings only if that fallback also fails.
 - `server/scripts/refreshSeoCache.ts` — iterates all SEO pages, calls IGDB
   with each page's filters, upserts top 10 results into `seo_page_cache`. Run
   via `npm run seo:refresh-cache`. Exits 1 if any page fails; never overwrites a
