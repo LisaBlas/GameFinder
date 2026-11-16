@@ -17,14 +17,12 @@ Mobile (< 1024px): the same KeywordSection/KeywordMap, full screen
 
 Desktop:
   Left panel (50%): KeywordSection
-    Sticky desktop Navbar inside KeywordSection
-    Desktop action bar with SelectedFilters lanes (Clear/Search live in the map)
     KeywordMap section: header (All categories, back, crumbs,
       "Wayfinder"), built-in KeywordSearch, then root map -> category map
-      -> keyword maps, drawn in a map window: Only compatible / New options
-      controls, Avoid / Add icon buttons on the centre node's ends (on
-      other keywords while hovered), selection pills floating bottom-left
-      (absent until a first pick) and "Show N games" bottom-right
+      -> keyword maps, drawn in a map window: Only compatible and keyword
+      search controls at top-left, selected-filter pills below them, New
+      options / Exclude / Add controls around the centre node, and "Show N
+      games" bottom-right
   Right panel (50%): ResultsSection/SearchResults
     Sticky results header with count, FilterBar, sort select
 ```
@@ -33,24 +31,25 @@ Desktop:
 - Mobile shows one view at a time (`mobileView` in home.tsx); Search
   switches to Results. There is no mobile masthead, tab bar or bottom drawer.
 - Desktop left panel is one `KeywordMap` section (`client/src/components/KeywordMap.tsx`)
-  with the search built in (`search` prop; on desktop a collapsed lens in the map
-  window's top-right that expands on hover/focus) and the desktop Wayfinder behind a
-  small "Wayfinder" header button (`spark` prop). The Wayfinder is an overlay:
+  with the search built into its top controls (`search` prop, beside Only
+  compatible) and the desktop Wayfinder behind a small "Wayfinder" header
+  button (`spark` prop). The Wayfinder is an overlay:
   the map remains mounted, recedes visually, and restores its exact state when closed. Steps:
   root map (the 3 categories as nodes) -> category map (its
   subcategories as nodes, 8 per page desktop / 4 mobile, refresh pages; each
   subcategory/category has a stable negative node id from `keywordTaxonomy`
   so opening one glides it into the centre) -> subcategory map -> keyword
   maps. A labelled "All categories" button before Back returns to the root. All
-  steps share one `.kmap-window`; the selection pills and Search float on its
-  bottom corners (passed to the layout as obstacles). On desktop, category and
+  steps share one `.kmap-window`; selection pills sit below the top controls,
+  while Search floats bottom-right and is passed to the layout as an obstacle.
+  On desktop, category and
   subcategory nodes are cards (icon, name, taxonomy description wrapped to 3
   lines, keyword count; `cardOf` in KeywordMap sizes them for the layout), so
   they never read as addable keyword plates; mobile keeps compact squared nodes. There is no centre info
   overlay (removed 2026-10-07; the centre pill and hover counts carry that
-  information). The bottom bar (Include/
-  Exclude for the centre, then KeywordSection's Clear/Search via the `actions`
-  prop) is docked below the drawing area, which is measured without it. The
+  information). Include, Exclude, and New options are centre-node controls;
+  KeywordSection passes the Search action through `actions`, which floats at
+  the viewport's bottom-right. The
   scene is drawn 1:1 with no camera or zoom: the layout already fits and
   avoids overlays in viewport coordinates. In the
   map, clicking a node re-centres on it (explore, does not add); adding is

@@ -3,6 +3,11 @@
 Append what changed with date and a one-line summary. Prune entries older
 than 7 days.
 
+## 2026-11-16
+
+- Documentation maintenance: corrected the keyword-map control layout and
+  removed references to its retired desktop action bar and bottom dock.
+
 ## 2026-11-15
 
 - Documentation maintenance: corrected the SEO cache fallback behavior and
