@@ -8,6 +8,9 @@ than 7 days.
 - Documentation maintenance: corrected the keyword-map control layout and
   removed references to its retired desktop action bar and bottom dock.
 
+- Documentation maintenance: removed retired Wayfinder sequence CSS classes
+  from the architecture styling reference.
+
 ## 2026-11-15
 
 - Documentation maintenance: corrected the SEO cache fallback behavior and

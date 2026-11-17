@@ -302,8 +302,6 @@ family directly, so update them when a token changes.
 Reusable UI pieces are styled with plain CSS classes in `App.css` rather than
 Tailwind component layers because they need multi-state cascade that inline
 classes make unwieldy:
-- `.qs-sequence-*`, `.qs-step-icon` - sequence pips/counts on Wayfinder
-  bearings.
 - `.filter-pill` - base keyword/filter pill. Modifiers: `.selected`,
   `.keyword-include`, `.keyword-exclude`, `.parent`, `.kid`,
   `.include-hover-mode`, `.exclude-hover-mode`
