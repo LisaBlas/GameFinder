@@ -260,7 +260,6 @@ How it works end-to-end:
 |------|---------|
 | `client/src/styles/tokens.css` | Single source of truth for design tokens (CSS custom properties). Imported first in `App.css`. |
 | `client/src/App.css` | Main stylesheet: imports tokens, Tailwind directives, shadcn HSL vars, global component classes. |
-| `client/src/index.css` | Secondary Tailwind entry (Vite/Replit quirk). Contains `.filter-pill.animate-blink` and `.keyword-section` overrides. |
 | `client/src/styles/AnimatedBackground.css` | Styles for the animated canvas background only. |
 
 ### Two Token Layers

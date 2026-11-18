@@ -3,6 +3,11 @@
 Append what changed with date and a one-line summary. Prune entries older
 than 7 days.
 
+## 2026-11-18
+
+- Documentation maintenance: removed the stale `index.css` styling-entry
+  reference; the stylesheet is not imported by the application.
+
 ## 2026-11-16
 
 - Documentation maintenance: corrected the keyword-map control layout and
