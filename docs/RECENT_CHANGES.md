@@ -5,6 +5,9 @@ than 7 days.
 
 ## 2026-11-18
 
+- Documentation maintenance: recorded the active keyword-map, results, and
+  Wayfinder stylesheet module boundaries in `ARCHITECTURE.md`.
+
 - Documentation maintenance: removed the stale `index.css` styling-entry
   reference; the stylesheet is not imported by the application.
 

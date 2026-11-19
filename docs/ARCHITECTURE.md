@@ -260,6 +260,9 @@ How it works end-to-end:
 |------|---------|
 | `client/src/styles/tokens.css` | Single source of truth for design tokens (CSS custom properties). Imported first in `App.css`. |
 | `client/src/App.css` | Main stylesheet: imports tokens, Tailwind directives, shadcn HSL vars, global component classes. |
+| `client/src/styles/kmap-relic.css` | Keyword-map controls, panels, and Wayfinder overlay skin at both breakpoints. |
+| `client/src/styles/results-relic.css` | Results-panel chrome, filters, sockets, and game-card frame treatments. |
+| `client/src/styles/wayfinder.css` | Wayfinder chassis, destinations, animations, and portrait layout. |
 | `client/src/styles/AnimatedBackground.css` | Styles for the animated canvas background only. |
 
 ### Two Token Layers
