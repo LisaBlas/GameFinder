@@ -3,6 +3,11 @@
 Append what changed with date and a one-line summary. Prune entries older
 than 7 days.
 
+## 2026-11-20
+
+- Documentation maintenance: corrected the expanded GameCard rationale
+  description and the keyword-map graph-delivery description.
+
 ## 2026-11-18
 
 - Documentation maintenance: recorded the active keyword-map, results, and

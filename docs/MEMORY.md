@@ -8,15 +8,10 @@ Durable decisions and context not derivable from source alone.
    Desktop's left panel is built around the keyword map explorer
    (category -> subcategory -> map); exploring the map never adds keywords
    implicitly.
-   In expanded `GameCard`s, the Keywords tag group's header becomes "Why
-   this matched" (instead of "Keywords") whenever the game has keywords
-   overlapping the active search's selected `Keywords` filters — those
-   matched keywords already sort first within the group. On `fullscreen`
-   cards (mobile takeover / modal) the whole tags panel renders above the
-   video/stores block for that reason — surfacing match context before
-   media; the desktop inline-expand card (`fullscreen=false`) keeps
-   video/stores first, tags panel after. `GameCard.tsx` builds both blocks
-   as JSX variables (`tagsPanel`) and reorders by the `fullscreen` prop.
+   Expanded `GameCard`s show a dedicated "Why it matches" block for the
+   active search, then keep the full taxonomy in Details. `GameCard.tsx`
+   derives the rationale from `_filterMatches` when available and otherwise
+   intersects the live selection with the game's taxonomy.
 2. **Discovery draws (Wayfinder)** — The "Wayfinder" button opens the Wayfinder on
    both breakpoints; its six bearings are the draw sources, all owned by
    `KeywordSection`: **Popular** (curated static sequence of popular keys,

@@ -226,11 +226,14 @@ Run layout inside a Web Worker if the visible graph grows beyond approximately 7
 
 ## Data improvements
 
-The current map lazily downloads an approximately 1.8 MB JSON asset. That is acceptable for a prototype, but a premium feature should improve both loading and relationship quality.
-
 ### Delivery
 
-Split the graph into indexed chunks:
+The current map does not download the full co-occurrence JSON. It requests
+ranked neighbour-list slices from `GET /api/keyword-graph`; the server loads
+and ranks the source graph, while `keywordGraphStore.ts` retains fetched
+slices for the session. Any future delivery work should extend that boundary.
+
+A future delivery design could split the graph into indexed chunks:
 
 ```text
 keyword-graph/
