@@ -8,6 +8,11 @@ than 7 days.
 - Documentation maintenance: marked the SEO cache-alert rollout as pending
   until its production cron and Telegram configuration are confirmed.
 
+## 2026-11-22
+
+- Documentation maintenance: pruned an expired change-log entry; it contained
+  no durable project fact.
+
 ## 2026-11-20
 
 - Documentation maintenance: corrected the expanded GameCard rationale
@@ -33,8 +38,3 @@ than 7 days.
 
 - Documentation maintenance: corrected the SEO cache fallback behavior and
   recorded the generated games-like page module and command.
-
-## 2026-11-14
-
-- Documentation maintenance: pruned expired change-log entries and removed an
-  unsupported strategic-status claim from durable project memory.
