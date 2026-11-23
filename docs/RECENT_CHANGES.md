@@ -13,6 +13,12 @@ than 7 days.
 - Documentation maintenance: pruned an expired change-log entry; it contained
   no durable project fact.
 
+## 2026-11-23
+
+- Documentation maintenance: pruned the expired SEO-cache fallback change-log
+  entry; its durable cache behavior remains documented in `ARCHITECTURE.md`
+  and `SYSTEM_INVARIANTS.md`.
+
 ## 2026-11-20
 
 - Documentation maintenance: corrected the expanded GameCard rationale
@@ -33,8 +39,3 @@ than 7 days.
 
 - Documentation maintenance: removed retired Wayfinder sequence CSS classes
   from the architecture styling reference.
-
-## 2026-11-15
-
-- Documentation maintenance: corrected the SEO cache fallback behavior and
-  recorded the generated games-like page module and command.
