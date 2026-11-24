@@ -32,10 +32,7 @@ than 7 days.
 - Documentation maintenance: removed the stale `index.css` styling-entry
   reference; the stylesheet is not imported by the application.
 
-## 2026-11-16
+## 2026-11-24
 
-- Documentation maintenance: corrected the keyword-map control layout and
-  removed references to its retired desktop action bar and bottom dock.
-
-- Documentation maintenance: removed retired Wayfinder sequence CSS classes
-  from the architecture styling reference.
+- Documentation maintenance: pruned the expired 2026-11-16 change-log entry;
+  its current keyword-map and Wayfinder facts remain in `ARCHITECTURE.md`.
