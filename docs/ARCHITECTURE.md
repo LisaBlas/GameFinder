@@ -229,6 +229,14 @@ key event for affiliate-click conversion reporting.
   embeds.
 - `GET /api/games/:id` — single game detail endpoint.
 - `GET /api/filters` — dynamic platform/genre/theme endpoint if needed.
+- `GET /api/steam-price?appId=` — proxies Steam's app-details price response
+  and keeps each result in the server's six-hour in-memory cache. `GameCard`
+  requests it only when an official store URL yields a Steam app ID, then uses
+  the result for its Free/discount status badges.
+- `GET /api/kinguin-offer?appId=` — reads the refreshed `kinguin_offers`
+  table and keeps a six-hour in-memory lookup cache. `GameCard` requests it
+  alongside the Steam price; a matching offer supplies the "from €X" product
+  link, while a null offer leaves the ordinary Kinguin search link in place.
 - `GET /api/hidden-gems` — serves the prebuilt `hidden_gems.json` pool used
   by the Wayfinder. `npm run gems:build` rebuilds that asset from IGDB; the
   client fetches it once per session and falls back to Cosmic Horror + Indie

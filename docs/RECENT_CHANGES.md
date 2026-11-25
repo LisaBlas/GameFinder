@@ -3,6 +3,11 @@
 Append what changed with date and a one-line summary. Prune entries older
 than 7 days.
 
+## 2026-11-25
+
+- Documentation maintenance: added the live Steam-price and Kinguin-offer
+  request and cache responsibilities to `ARCHITECTURE.md`.
+
 ## 2026-11-21
 
 - Documentation maintenance: marked the SEO cache-alert rollout as pending
