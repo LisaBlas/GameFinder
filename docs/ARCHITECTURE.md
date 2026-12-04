@@ -145,7 +145,9 @@ Primary state:
 ## SEO Architecture
 
 Server-rendered intent pages live at `/best/:slug` and `/games-like/:slug`, and
-the static `/about` page describes the product — all are crawlable HTML with no
+the static `/about` page describes the product. `/best` is an index that links
+every guide (in `renderSitemap()`, linked from the homepage fallback and each
+guide footer). All are crawlable HTML with no
 React required. They are registered in `server/routes.ts` **before** the SPA
 fallback so Express handles them directly.
 

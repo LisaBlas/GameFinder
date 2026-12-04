@@ -9,7 +9,7 @@ import { createFacetService } from "./services/facetCache";
 import { createSnapshot } from "./services/snapshotCache";
 import keywordsRouter from "./routes/keywords";
 import { SEO_PAGE_MAP, LIKE_PAGE_MAP, seoCacheKey, type SeoPage } from "./seoPages";
-import { renderSeoPage, renderNotFoundPage, renderSitemap } from "./seoRenderer";
+import { renderSeoPage, renderNotFoundPage, renderSitemap, renderGuideIndexPage } from "./seoRenderer";
 import { renderAboutPage } from "./aboutRenderer";
 import { db } from "./db";
 import { seoPageCache, kinguinOffers } from "../shared/schema";
@@ -153,6 +153,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.set('Content-Type', 'text/html');
     res.set('Cache-Control', 'public, max-age=3600');
     res.send(renderAboutPage());
+  });
+  app.get('/best', (_req, res) => {
+    res.set('Content-Type', 'text/html');
+    res.set('Cache-Control', 'public, max-age=3600');
+    res.send(renderGuideIndexPage());
   });
   app.get('/best/:slug', serveSeoPage(SEO_PAGE_MAP));
   app.get('/games-like/:slug', serveSeoPage(LIKE_PAGE_MAP));

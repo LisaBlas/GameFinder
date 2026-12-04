@@ -5,6 +5,8 @@ than 7 days.
 
 ## 2026-12-04
 
+- Added the `/best` guide index so every SEO page has an internal link; fixed
+  guide names being cut at the first hyphen ("Best Souls").
 - SEO pages and Kinguin offers now read in-memory table snapshots instead of
   querying Neon per request, to stay inside the monthly compute allowance.
   Effect on Neon usage not yet measured (needs a deploy).

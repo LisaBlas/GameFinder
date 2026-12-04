@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { renderNotFoundPage, renderSeoPage, renderSitemap } from "./seoRenderer";
-import type { SeoPage } from "./seoPages";
+import { renderGuideIndexPage, renderNotFoundPage, renderSeoPage, renderSitemap } from "./seoRenderer";
+import { ALL_SEO_PAGES, seoPagePath, type SeoPage } from "./seoPages";
 
 const page: SeoPage = {
   slug: "test-games",
@@ -63,4 +63,13 @@ test("games-like pages use the /games-like/ path and are in the sitemap", () => 
   assert.match(html, /<link rel="canonical" href="https:\/\/gamefinder-app\.com\/games-like\/stardew-valley"/);
   assert.doesNotMatch(html, /\/best\/stardew-valley/);
   assert.match(renderSitemap(), /<loc>https:\/\/gamefinder-app\.com\/games-like\/stardew-valley<\/loc>/);
+});
+
+test("the guide index links to every SEO page and keeps hyphenated names whole", () => {
+  const html = renderGuideIndexPage();
+  for (const guide of ALL_SEO_PAGES) {
+    assert.ok(html.includes(`href="https://gamefinder-app.com${seoPagePath(guide)}"`), guide.slug);
+  }
+  assert.match(html, /<span>Souls-like<\/span>/);
+  assert.match(renderSitemap(), /<loc>https:\/\/gamefinder-app\.com\/best<\/loc>/);
 });

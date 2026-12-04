@@ -18,7 +18,8 @@ function safeJsonLd(value: unknown): string {
 }
 
 function shortTitle(page: SeoPage): string {
-  return page.title.split(page.kind === "like" ? ":" : "-")[0].trim();
+  // Split on a spaced dash only, so "Souls-like" stays whole.
+  return page.title.split(page.kind === "like" ? ":" : /\s-\s|:/)[0].trim();
 }
 
 function filterChipHtml(filter: SeoFilter): string {
@@ -286,7 +287,7 @@ ${SEO_BASE_CSS}
 
     <footer class="site-footer">
       Game data and ratings are sourced from IGDB. Rankings can change as ratings and the catalog evolve.<br />
-      <a href="${BASE_URL}/">GameFinder</a> searches by the details that matter: mechanics, setting, mood, and style. <a href="${BASE_URL}/about">About</a>
+      <a href="${BASE_URL}/">GameFinder</a> searches by the details that matter: mechanics, setting, mood, and style. <a href="${BASE_URL}/best">All guides</a> · <a href="${BASE_URL}/about">About</a>
     </footer>
   </main>
 </body>
@@ -327,11 +328,91 @@ export function renderNotFoundPage(): string {
 </html>`;
 }
 
+function guideListHtml(pages: SeoPage[]): string {
+  return pages
+    .map((page) => ({
+      path: seoPagePath(page),
+      label: shortTitle(page).replace(/\s*\(\d{4}\)/, "").replace(/^(Best|Games Like)\s+/, "").replace(/\s+Games$/, ""),
+    }))
+    .sort((a, b) => a.label.localeCompare(b.label))
+    .map(({ path, label }) => `<a href="${BASE_URL}${path}" class="related-link"><span>${escapeHtml(label)}</span></a>`)
+    .join("\n");
+}
+
+/** /best: one crawlable page that links to every guide, so none depends on the sitemap alone. */
+export function renderGuideIndexPage(): string {
+  const title = "All Game Guides - GameFinder";
+  const description = "Every GameFinder guide: best games by mechanic, setting and mood, and games like the ones you already love.";
+  const best = ALL_SEO_PAGES.filter((page) => page.kind !== "like");
+  const like = ALL_SEO_PAGES.filter((page) => page.kind === "like");
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#030807" />
+  <title>${title}</title>
+  <meta name="description" content="${description}" />
+  <link rel="canonical" href="${BASE_URL}/best" />
+  <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400;0,600;0,700;1,400&family=Castoro+Titling&family=Familjen+Grotesk:wght@400;500;600;700&family=Grenze:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+${SEO_BASE_CSS}
+    .guide-index { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 24px; margin-bottom: 48px; }
+  </style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P9PX4F6K2Y"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-P9PX4F6K2Y');
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="${BASE_URL}/" aria-label="GameFinder home">
+        <span class="brand__name">GameFinder</span>
+        <span class="brand__tagline">Find the game you mean</span>
+      </a>
+      <a class="header-link" href="${BASE_URL}/">Open the finder <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero">
+      <p class="eyebrow">GameFinder field guides</p>
+      <h1>All game guides</h1>
+      <p class="intro">${description}</p>
+    </section>
+
+    <h2>Best games by theme</h2>
+    <nav class="guide-index" aria-label="Best games guides">
+      ${guideListHtml(best)}
+    </nav>
+
+    <h2>Games like</h2>
+    <nav class="guide-index" aria-label="Games like guides">
+      ${guideListHtml(like)}
+    </nav>
+
+    <footer class="site-footer">
+      <a href="${BASE_URL}/">GameFinder</a> · <a href="${BASE_URL}/about">About</a>
+    </footer>
+  </main>
+</body>
+</html>`;
+}
+
 export function renderSitemap(): string {
   const now = new Date().toISOString().split("T")[0];
   const urls = [
     `  <url>\n    <loc>${BASE_URL}/</loc>\n    <lastmod>${now}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`,
     `  <url>\n    <loc>${BASE_URL}/about</loc>\n    <lastmod>${now}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>`,
+    `  <url>\n    <loc>${BASE_URL}/best</loc>\n    <lastmod>${now}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`,
     ...ALL_SEO_PAGES.map(
       (page) =>
         `  <url>\n    <loc>${BASE_URL}${seoPagePath(page)}</loc>\n    <lastmod>${now}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`
