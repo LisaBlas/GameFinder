@@ -3,6 +3,12 @@
 Append what changed with date and a one-line summary. Prune entries older
 than 7 days.
 
+## 2026-12-04
+
+- SEO pages and Kinguin offers now read in-memory table snapshots instead of
+  querying Neon per request, to stay inside the monthly compute allowance.
+  Effect on Neon usage not yet measured (needs a deploy).
+
 ## 2026-11-25
 
 - Documentation maintenance: added the live Steam-price and Kinguin-offer

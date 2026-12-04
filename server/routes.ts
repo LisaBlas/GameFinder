@@ -1,12 +1,12 @@
 import express, { type Express } from "express";
 import { createServer, type Server } from "http";
 import path from "path";
-import { eq } from "drizzle-orm";
 import { storage } from "./storage";
 import { IGDBService } from "./services/igdbService";
 import { createCountCache } from "./services/countCache";
 import { getGraphSlice, getHiddenGems, knownKeywordIds } from "./services/keywordGraph";
 import { createFacetService } from "./services/facetCache";
+import { createSnapshot } from "./services/snapshotCache";
 import keywordsRouter from "./routes/keywords";
 import { SEO_PAGE_MAP, LIKE_PAGE_MAP, seoCacheKey, type SeoPage } from "./seoPages";
 import { renderSeoPage, renderNotFoundPage, renderSitemap } from "./seoRenderer";
@@ -27,8 +27,21 @@ interface SteamPriceResult {
 const steamPriceCache = new Map<string, SteamPriceResult>();
 const STEAM_PRICE_TTL = 6 * 60 * 60 * 1000; // 6 hours
 
-const KINGUIN_OFFER_TTL = 6 * 60 * 60 * 1000; // the table refreshes at most daily
-const kinguinOfferCache = new Map<string, { offer: { priceEur: number; url: string } | null; fetchedAt: number }>();
+// Both tables are read whole into memory (see createSnapshot): never query
+// Neon per request.
+const getSeoRows = createSnapshot('seo_page_cache', async () => {
+  if (!db) return new Map<string, CachedGame[]>();
+  const rows = await db.select({ slug: seoPageCache.slug, games: seoPageCache.games }).from(seoPageCache);
+  return new Map(rows.map((row) => [row.slug, row.games]));
+});
+
+const getKinguinOffers = createSnapshot('kinguin_offers', async () => {
+  if (!db) return new Map<string, { priceEur: number; url: string }>();
+  const rows = await db
+    .select({ steamId: kinguinOffers.steamId, priceEur: kinguinOffers.priceEur, url: kinguinOffers.url })
+    .from(kinguinOffers);
+  return new Map(rows.map((row) => [row.steamId, { priceEur: Number(row.priceEur), url: row.url }]));
+});
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize IGDB service
@@ -118,15 +131,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       return res.status(404).set('Content-Type', 'text/html').send(renderNotFoundPage());
     }
 
-    let cachedGames: CachedGame[] | undefined;
-    if (db) {
-      try {
-        const rows = await db.select().from(seoPageCache).where(eq(seoPageCache.slug, seoCacheKey(page))).limit(1);
-        cachedGames = rows[0]?.games ?? undefined;
-      } catch {
-        // DB unavailable — render without games
-      }
-    }
+    let cachedGames = (await getSeoRows())?.get(seoCacheKey(page));
 
     // Local environments and a newly deployed SEO page may not have a Neon
     // cache row yet. Keep the page complete with a bounded, in-memory IGDB
@@ -428,18 +433,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/kinguin-offer', async (req, res) => {
     const appId = String(req.query.appId ?? '').trim();
     if (!/^\d+$/.test(appId)) return res.status(400).json({ message: 'Invalid appId' });
-    const cached = kinguinOfferCache.get(appId);
-    if (cached && Date.now() - cached.fetchedAt < KINGUIN_OFFER_TTL) return res.json({ offer: cached.offer });
-    if (!db) return res.json({ offer: null });
-    try {
-      const [row] = await db.select().from(kinguinOffers).where(eq(kinguinOffers.steamId, appId)).limit(1);
-      const offer = row ? { priceEur: Number(row.priceEur), url: row.url } : null;
-      kinguinOfferCache.set(appId, { offer, fetchedAt: Date.now() });
-      res.json({ offer });
-    } catch (error: any) {
-      console.error('[routes] Kinguin offer lookup failed:', error?.message);
-      res.json({ offer: null });
-    }
+    res.json({ offer: (await getKinguinOffers())?.get(appId) ?? null });
   });
 
   // Debug endpoint for exploring store endpoint

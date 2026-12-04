@@ -234,7 +234,9 @@ key event for affiliate-click conversion reporting.
   requests it only when an official store URL yields a Steam app ID, then uses
   the result for its Free/discount status badges.
 - `GET /api/kinguin-offer?appId=` — reads the refreshed `kinguin_offers`
-  table and keeps a six-hour in-memory lookup cache. `GameCard` requests it
+  table from an in-memory snapshot of the whole table
+  (`server/services/snapshotCache.ts`, 6h; the SEO routes read
+  `seo_page_cache` the same way). `GameCard` requests it
   alongside the Steam price; a matching offer supplies the "from €X" product
   link, while a null offer leaves the ordinary Kinguin search link in place.
 - `GET /api/hidden-gems` — serves the prebuilt `hidden_gems.json` pool used

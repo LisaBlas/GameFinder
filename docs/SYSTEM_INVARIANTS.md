@@ -30,6 +30,15 @@ both places to keep that persistent cache fresh. Without it, the SEO route
 uses a bounded six-hour in-memory IGDB fallback; it renders without game
 listings only if that fallback also fails.
 
+## No Neon query per request
+The Neon Free plan bills awake compute time and the compute sleeps only after
+5 idle minutes, so a trickle of per-request queries keeps it awake all day
+(the quota ran out near the end of October and November 2026, HTTP 402).
+Web routes read tables through `createSnapshot`
+(`server/services/snapshotCache.ts`): whole table in memory, 6h TTL, old data
+kept when a reload fails. Table changes therefore reach the site up to 6h
+late, or at the next deploy.
+
 ## Filter hydration depends on `game-filters.json`
 Non-keyword filters (genre, theme, platform, mode, perspective) are stored in
 the URL as integer IDs (e.g. `?genre=13`). `FilterContext` resolves these to
