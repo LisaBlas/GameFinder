@@ -85,7 +85,7 @@ const GameCardModal: React.FC<GameCardModalProps> = ({ gameId, onClose, highligh
         >
           {/* Stop click from reaching the backdrop so only the × button closes on desktop */}
           <div
-            className="p-3 md:w-full md:max-w-2xl md:max-h-[88vh] md:overflow-y-auto md:rounded-xl md:p-0 md:shadow-2xl"
+            className="p-3 md:w-[min(64rem,calc(100vw-2rem))] md:max-h-[88vh] md:overflow-y-auto md:rounded-xl md:p-0 md:shadow-2xl"
             onClick={e => e.stopPropagation()}
           >
             {loading && !game && (

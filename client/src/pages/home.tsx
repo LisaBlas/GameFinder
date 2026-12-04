@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import ResultsSection from '../components/ResultsSection';
 import { KeywordSection } from '../components/KeywordSection';
-import { FilterProvider } from '../context/FilterContext';
+import { similarGameFilters } from '../lib/similarGameFilters';
+import { FilterProvider, useFilterSelection } from '../context/FilterContext';
 import AnimatedBackground from '../components/AnimatedBackground';
 import GameCardModal from '../components/GameCardModal';
 import { motion } from 'framer-motion';
@@ -17,6 +18,8 @@ const HomeContent: React.FC = () => {
   // Desktop always shows both side by side and ignores this.
   const [mobileView, setMobileView] = useState<'map' | 'results'>('map');
   const [deepLinkGameId, setDeepLinkGameId] = useState<number | null>(null);
+  const { seedAndSearch } = useFilterSelection();
+  const [seedId] = useState(() => Number(new URLSearchParams(window.location.search).get('seed')));
   const resultsSectionRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
@@ -27,6 +30,25 @@ const HomeContent: React.FC = () => {
     if (!isResultsEntry(window.history.state)) window.history.pushState({ gamefinder: RESULTS_ENTRY }, '');
     setMobileView('results');
   }, []);
+
+  useEffect(() => {
+    if (!Number.isSafeInteger(seedId) || seedId <= 0) return;
+    const controller = new AbortController();
+    fetch(`/api/games/${seedId}/similar-seed`, { signal: controller.signal })
+      .then(async response => {
+        if (!response.ok) throw new Error('Seed unavailable');
+        const seed = await response.json();
+        if (controller.signal.aborted) return;
+        const filters = similarGameFilters(seed);
+        if (!filters.length) throw new Error('No matching filters');
+        seedAndSearch({ id: seedId, name: seed.name }, filters);
+        showResults();
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setDeepLinkGameId(seedId);
+      });
+    return () => controller.abort();
+  }, [seedId, seedAndSearch, showResults]);
 
   const showMap = useCallback(() => {
     if (isResultsEntry(window.history.state)) window.history.back();

@@ -1,3 +1,5 @@
+import { withAffiliateTracking, withKinguinRef, kinguinSearchUrl } from '../../../shared/storeLinks';
+import { similarGameFilters } from '../lib/similarGameFilters';
 import React, { useEffect, useRef, useState } from 'react';
 // Global analytics variable (if present)
 declare const gtag: any;
@@ -124,17 +126,6 @@ const encodeGameTitle = (title: string): string => {
   return encodeURIComponent(title.trim().toLowerCase());
 };
 
-const KINGUIN_REF = '6821d3b3a5047';
-
-const withAffiliateTracking = (url: string, partner: string): string => {
-  const trackedUrl = new URL(url);
-  trackedUrl.searchParams.set('utm_source', 'gamefinder');
-  trackedUrl.searchParams.set('utm_medium', 'affiliate');
-  trackedUrl.searchParams.set('utm_campaign', 'game-card');
-  trackedUrl.searchParams.set('utm_content', partner);
-  return trackedUrl.toString();
-};
-
 const getStablePartnerOffset = (gameId: number, gameTitle: string, partnerCount: number): number => {
   if (partnerCount <= 0) return 0;
   const source = `${gameId}-${gameTitle}`;
@@ -165,19 +156,11 @@ const InstantGamingIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => 
   <img src={InstantGamingIconImg} alt="Instant-Gaming-Store-Icon" {...props} className={`w-5 h-5 object-contain ${props.className || ''}`} />
 );
 
-// A feed match is a deep link to the exact product; it needs the same partner
-// ref as the search link or the click earns nothing.
-const withKinguinRef = (offerUrl: string): string => {
-  const url = new URL(offerUrl);
-  url.searchParams.set('r', KINGUIN_REF);
-  return withAffiliateTracking(url.toString(), 'kinguin');
-};
-
 const getAffiliateLinks = (gameTitle: string) => {
   const encodedTitle = encodeGameTitle(gameTitle);
   return {
     kinguin: {
-      url: withAffiliateTracking(`https://kinguin.net/catalogsearch/result/index/?q=${encodedTitle}&r=${KINGUIN_REF}`, 'kinguin'),
+      url: kinguinSearchUrl(gameTitle),
       name: 'Kinguin',
       icon: KinguinIcon
     },
@@ -311,19 +294,7 @@ const GameCard: React.FC<GameCardProps> = ({ game, isSelected, onSelect, fullscr
     if (!seedData) return;
     setIsFindingSimilar(true);
     try {
-      const filters: import('../context/FilterContext').Filter[] = [];
-      if (seedData.genres[0]) {
-        const g = seedData.genres[0];
-        filters.push({ id: g.id, name: g.name, category: 'genres', mode: 'include', compositeId: `genres-${g.id}` });
-      }
-      if (seedData.themes[0]) {
-        const t = seedData.themes[0];
-        filters.push({ id: t.id, name: t.name, category: 'themes', mode: 'include', compositeId: `themes-${t.id}` });
-      }
-      seedData.keywords.slice(0, 2).forEach(kw => {
-        filters.push({ id: kw.id, name: kw.name, category: 'Keywords', mode: 'include', compositeId: `Keywords-${kw.id}` });
-      });
-      seedAndSearch({ id: game.id, name: game.name }, filters);
+      seedAndSearch({ id: game.id, name: game.name }, similarGameFilters(seedData));
       onSelect(); // close the modal
     } finally {
       setIsFindingSimilar(false);
