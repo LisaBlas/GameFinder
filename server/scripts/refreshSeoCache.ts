@@ -1,3 +1,4 @@
+import { toCachedGame } from "../services/seoGame.js";
 import "dotenv/config";
 import { db } from "../db.js";
 import { seoPageCache } from "../../shared/schema.js";
@@ -13,12 +14,6 @@ if (!db) {
 const database = db;
 const igdb = new IGDBService();
 
-function toCoverBig(raw: string | undefined): string | undefined {
-  if (!raw) return undefined;
-  const url = raw.startsWith("//") ? "https:" + raw : raw;
-  return url.replace("/t_thumb/", "/t_cover_big/");
-}
-
 async function refreshSeoCache() {
   let refreshed = 0;
   let failed = 0;
@@ -33,13 +28,7 @@ async function refreshSeoCache() {
 
     try {
       const results = await igdb.searchGames(filters, "rating", 1, page.seedGameId ? [page.seedGameId] : []);
-      const top10: CachedGame[] = results.slice(0, 10).map((g: any) => ({
-        id: g.id,
-        name: g.name,
-        cover: toCoverBig(g.cover?.url),
-        rating: g.rating != null ? Math.round(g.rating) : undefined,
-        summary: g.summary,
-      }));
+      const top10: CachedGame[] = results.slice(0, 10).map(toCachedGame);
 
       // A bad IGDB response must not overwrite good rows with an empty list.
       if (top10.length === 0) throw new Error("IGDB returned 0 games; keeping existing cache row");

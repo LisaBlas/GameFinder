@@ -163,13 +163,39 @@ Key files:
   generated file.
 - `server/seoRenderer.ts` — renders full HTML for both SEO page routes.
   `renderSeoPage(page, games?)` accepts an optional `CachedGame[]` and renders
-  a fantasy-styled field guide with compact filter plates in the ranked-results
-  heading, game cards (cover, rating, summary), related searches, ranking-method disclosure, and
-  repeated preconfigured-search CTAs. If the cache is unavailable, the page
-  route fetches the same ranked games from IGDB and holds them in a deduplicated
-  six-hour memory cache; the renderer only shows the actionable live-search
-  fallback if both sources fail. The pages reuse the app's physical relic art
-  through the cacheable `/seo-assets/*` static route. The renderer also owns
+  a single-column field guide. Its hero opens the finder with the guide's
+  filters selected. Each result links to the full card via `/?game=<id>`
+  and starts an editable similar-game search via `/?seed=<id>` using the
+  same genre, theme and curated keyword selection as the modal. Both SEO
+  cache paths store optional Steam app IDs, developer names and release years.
+  The renderer uses the existing Kinguin offer snapshot for product links.
+  Missing product IDs or offers fall back to labeled store searches. If the cache is
+  unavailable, the page route fetches the same ranked games from IGDB and
+  holds them in a deduplicated six-hour memory cache; the renderer only shows
+  the actionable live-search fallback if both sources fail. The pages reuse
+  the app's physical relic art through the cacheable `/seo-assets/*` static
+  route. Shared markup (header, ash/ember layer, the layered Wayfinder
+  "astrolabe") lives in `server/seoChrome.ts`; shared CSS in
+  `server/seoStyles.ts`. Layout is full-bleed bands (hero, CTA band) over the
+  SPA's tiled stone table and fixed room light, with content constrained by
+  `.wrap` — no negative-margin breakouts. Ranked games sit in the app's stone
+  sockets at rising rarity (#1 Unique full width, #2–3 Epic, #4–6 Rare,
+  #7–10 Uncommon). Cards size by their own width (`@container card`): compact
+  cards put the cover beside the header with the body full width; wider ones put
+  the body beside the cover. Header: title, developer · year, a dim platform
+  line, a gold score (the only gold). Body: a 1–2 sentence summary
+  (`shortSummary`), one gold Search-plate CTA ("Find similar games", same
+  `frame-cta.svg` plate as the hero), quiet Steam/Kinguin text links, and a
+  closed "Why it matches" `<details>` with Matches / Genre / Play tags. The
+  face is plain dark; frame edges are thin and dimmed while the corners keep
+  full size (two masked border-image layers). Genres, modes and platforms come
+  from `CachedGame.genres`/`modes`/`platforms`, filled only after `npm run seo:refresh-cache`. Heroes are
+  static (map field + divination table, no animated Wayfinder); the guide hero
+  keeps only discreet filter text and one Search-plate CTA (`frame-cta.svg`,
+  same as the app's Search button). Games-like heroes show the top three
+  covers small, in thin rarity frames with rank diamonds. `/best` is an A–Z atlas
+  of theme guides plus a framed shelf of games-like guides. `/about` maps the
+  six features to the Wayfinder's six bearings (the only animated Wayfinder). The renderer also owns
   the matching fantasy 404 page and `/sitemap.xml`.
 - `server/aboutRenderer.ts` — renders the static `/about` page, including its
   key facts and FAQ JSON-LD. It shares `server/seoStyles.ts` with the intent

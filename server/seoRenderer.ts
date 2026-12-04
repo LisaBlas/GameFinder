@@ -1,5 +1,7 @@
+import { kinguinSearchUrl, withKinguinRef } from "../shared/storeLinks";
 import { type SeoPage, type SeoFilter, buildAppUrl, seoPagePath, SEO_PAGES, ALL_SEO_PAGES } from "./seoPages";
 import { SEO_BASE_CSS } from "./seoStyles";
+import { SEO_FONTS_LINK, SEAL_RULE, SEARCH_ICON, ambientHtml, siteHeaderHtml } from "./seoChrome";
 import type { CachedGame } from "../shared/schema.js";
 
 const BASE_URL = "https://gamefinder-app.com";
@@ -27,9 +29,9 @@ function filterChipHtml(filter: SeoFilter): string {
   const mode = filter.mode === "exclude" ? "exclude" : "include";
   const prefix = mode === "exclude" ? "Avoid" : filter.category === "Keywords" ? "Keyword" : filter.category;
 
-  return `<li class="filter-chip filter-chip--${kind} filter-chip--${mode}">
+  return `<li class="filter-chip filter-chip--${kind} filter-chip--${mode}" title="${escapeHtml(prefix)}">
     <span class="filter-chip__mark" aria-hidden="true"></span>
-    <span><span class="filter-chip__kind">${escapeHtml(prefix)}</span>${escapeHtml(filter.name)}</span>
+    <span><span class="visually-hidden">${escapeHtml(prefix)}: </span>${escapeHtml(filter.name)}</span>
   </li>`;
 }
 
@@ -38,34 +40,84 @@ function relatedLinkHtml(slug: string): string {
   if (!page) return "";
   const label = shortTitle(page).replace(/^Best\s+/, "").replace(/\s+Games$/, "");
 
-  return `<a href="${BASE_URL}${seoPagePath(page)}" class="related-link">
-    <span>${escapeHtml(label)}</span><span aria-hidden="true">↗</span>
+  return `<a href="${BASE_URL}${seoPagePath(page)}" class="waystone">
+    <span>${escapeHtml(label)}</span><span aria-hidden="true">◆</span>
   </a>`;
 }
 
-function gameCardHtml(game: CachedGame, position: number): string {
+/** IGDB summaries read like encyclopedia intros: keep the first sentence or two, about two lines. */
+function shortSummary(text: string, limit = 170): string {
+  const sentences = text.replace(/\s+/g, " ").trim().match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g) ?? [text];
+  let out = "";
+  for (const sentence of sentences) {
+    const next = (out + " " + sentence.trim()).trim();
+    if (out && next.length > limit) break;
+    out = next;
+  }
+  if (out.length <= limit + 60) return out;
+  return out.slice(0, limit).replace(/\s+\S*$/, "") + "…";
+}
+
+const SCORE_LABEL = (rating: number) => (rating >= 90 ? "Exceptional" : rating >= 80 ? "Great" : rating >= 70 ? "Good" : "Mixed");
+
+function gameCardHtml(game: CachedGame, position: number, matched: SeoFilter[], offer?: { url: string }): string {
   const name = escapeHtml(game.name);
+  const gameUrl = `/?game=${encodeURIComponent(String(game.id))}`;
   const coverImg = game.cover
     ? `<img class="game-cover" src="${escapeHtml(game.cover)}" alt="Cover art for ${name}" loading="lazy" width="96" height="128" />`
     : `<div class="game-cover game-cover--empty" aria-hidden="true"><span>GF</span></div>`;
-  const ratingBadge = game.rating != null
-    ? `<span class="game-rating" aria-label="Rated ${game.rating} out of 100"><strong>${game.rating}</strong><span>/100</span></span>`
-    : `<span class="game-rating game-rating--unrated">Unrated</span>`;
-  const summary = game.summary
-    ? `<p class="game-summary">${escapeHtml(game.summary.slice(0, 220))}${game.summary.length > 220 ? "…" : ""}</p>`
-    : `<p class="game-summary game-summary--empty">A highly rated match for this combination of filters.</p>`;
+  const score = game.rating != null
+    ? `<div class="game-score" aria-label="Rated ${game.rating} out of 100 by IGDB players"><strong>${game.rating}</strong><span>${SCORE_LABEL(game.rating)}<br />IGDB rating</span></div>`
+    : `<div class="game-score game-score--unrated"><span>Not yet<br />rated</span></div>`;
+  const steam = game.steamId ? `https://store.steampowered.com/app/${game.steamId}/`
+    : `https://store.steampowered.com/search/?term=${encodeURIComponent(game.name)}`;
+  const kinguin = offer ? withKinguinRef(offer.url, "seo-guide") : kinguinSearchUrl(game.name, "seo-guide");
+  const metadata = [game.developer, game.year].filter(Boolean).map(value => escapeHtml(String(value))).join(" · ");
+  const platforms = game.platforms?.length ? `<p class="game-platforms">${game.platforms.map(escapeHtml).join(" · ")}</p>` : "";
+  const fact = (label: string, values: string[], extra = "") =>
+    values.length ? `<div class="game-fact${extra}"><dt>${label}</dt><dd>${values.map(value => `<span>${escapeHtml(value)}</span>`).join("")}</dd></div>` : "";
+  // A genre already shown under Matches would only repeat it.
+  const matchedNames = new Set(matched.map(filter => filter.name.toLowerCase()));
+  const facts = [
+    fact("Matches", matched.map(filter => filter.name), " game-fact--match"),
+    fact("Genre", (game.genres ?? []).filter(value => !matchedNames.has(value.toLowerCase()))),
+    fact("Play", game.modes ?? []),
+  ].join("");
 
-  return `<article class="game-card" itemscope itemtype="https://schema.org/VideoGame">
-    <div class="game-rank" aria-label="Rank ${position}"><span>#</span>${position}</div>
-    ${coverImg}
-    <div class="game-info">
-      <div class="game-heading">
-        <h3 itemprop="name">${name}</h3>
-        ${ratingBadge}
-      </div>
+  // Each socket shows a different patch of the stone floor.
+  const floor = `--fx:${-((position * 293) % 1024)}px;--fy:${-((position * 571) % 1024)}px;`;
+
+  return `<article class="game-card" id="rank-${position}" style="${floor}" itemscope itemtype="https://schema.org/VideoGame">
+    <div class="game-card__face">
+      <div class="game-rank" aria-label="Rank ${position}"><span aria-hidden="true">#</span><strong>${position}</strong></div>
+      ${coverImg}
+      <header class="game-head">
+        <div class="game-heading">
+          <h3 itemprop="name"><a href="${gameUrl}" data-seo-cta="game-card" data-seo-game="${game.id}">${name}</a></h3>
+          ${metadata ? `<p class="game-meta">${metadata}</p>` : ""}
+          ${platforms}
+        </div>
+        ${score}
+      </header>
       ${game.rating != null ? `<meta itemprop="aggregateRating" content="${game.rating}" />` : ""}
-      ${summary}
+      <div class="game-body">
+        ${game.summary ? `<p class="game-summary">${escapeHtml(shortSummary(game.summary))}</p>` : ""}
+        <div class="game-actions">
+          <a href="/?seed=${game.id}" class="search-plate search-plate--card" data-seo-cta="similar" data-seo-game="${game.id}" aria-label="Find games like ${name}">${SEARCH_ICON}<span>Find similar games</span></a>
+          <span class="game-stores">
+            <a href="${escapeHtml(steam)}" class="store-link" data-seo-store="Steam" data-seo-game="${game.id}">${game.steamId ? "Steam" : "Search Steam"} <span aria-hidden="true">↗</span></a>
+            <a href="${escapeHtml(kinguin)}" class="store-link" rel="sponsored" data-seo-store="Kinguin" data-seo-game="${game.id}">${offer ? "Kinguin offer" : "Search Kinguin"} <span aria-hidden="true">↗</span></a>
+          </span>
+        </div>
+        ${facts ? `<details class="game-details">
+          <summary>Why it matches</summary>
+          <dl class="game-facts">${facts}</dl>
+        </details>` : ""}
+      </div>
+      <span class="game-card__frame" aria-hidden="true"></span>
+      <span class="game-card__corners" aria-hidden="true"></span>
     </div>
+    <span class="game-card__ornament" aria-hidden="true"></span>
   </article>`;
 }
 
@@ -118,32 +170,28 @@ function buildJsonLd(page: SeoPage, games?: CachedGame[]): string {
   return `<script type="application/ld+json">${safeJsonLd(collectionPage)}</script>\n<script type="application/ld+json">${safeJsonLd(webApp)}</script>`;
 }
 
-export function renderSeoPage(page: SeoPage, games?: CachedGame[]): string {
+export function renderSeoPage(page: SeoPage, games?: CachedGame[], offers?: ReadonlyMap<string, { url: string }>): string {
   const appUrl = buildAppUrl(page.filters);
   const canonicalUrl = `${BASE_URL}${seoPagePath(page)}`;
-  const searchLabel = page.searchLabel ?? "Find these games";
   const filterChips = page.filters.map(filterChipHtml).join("\n");
   const relatedLinks = page.relatedSlugs.map(relatedLinkHtml).filter(Boolean).join("\n");
   const jsonLd = buildJsonLd(page, games);
   const hasGames = Boolean(games?.length);
+  const matchedFilters = page.filters.filter(filter => filter.mode !== "exclude");
   const gameListHtml = hasGames
-    ? `<section class="games-section" id="top-picks" aria-labelledby="games-heading">
-        <div class="section-heading">
-          <div class="section-heading__title">
-            <p class="eyebrow">The scrying pool reveals</p>
-            <h2 id="games-heading">Top ${games!.length} matches</h2>
-            <ul class="filter-list filter-list--results" aria-label="Filters used for these matches">
-              ${filterChips}
-            </ul>
+    ? `<section class="games-section wrap" id="top-picks" aria-labelledby="games-heading">
+        <div class="rule-heading">
+          <div>
+            <h2 id="games-heading">Top ${games!.length} ${games!.length === 1 ? "match" : "matches"}</h2>
+            <p>Ranked by IGDB player rating</p>
           </div>
-          <p class="section-note">Matched to every filter shown here, then ordered by player rating.</p>
         </div>
         <div class="games-grid">
-          ${games!.map((game, index) => gameCardHtml(game, index + 1)).join("\n")}
+          ${games!.map((game, index) => gameCardHtml(game, index + 1, matchedFilters, game.steamId ? offers?.get(game.steamId) : undefined)).join("\n")}
         </div>
       </section>`
-    : `<section class="empty-state" aria-labelledby="live-results-heading">
-        <span class="empty-state__sigil" aria-hidden="true">✦</span>
+    : `<section class="empty-state wrap" aria-labelledby="live-results-heading">
+        <span class="empty-state__sigil" aria-hidden="true"></span>
         <div>
           <p class="eyebrow">Fresh results await</p>
           <h2 id="live-results-heading">Open this search in GameFinder</h2>
@@ -153,10 +201,10 @@ export function renderSeoPage(page: SeoPage, games?: CachedGame[]): string {
           </ul>
         </div>
       </section>`;
+  const featuredCovers = page.kind === "like" ? (games ?? []).filter(game => game.cover).slice(0, 3) : [];
   const titleEsc = escapeHtml(page.title);
   const descEsc = escapeHtml(page.description);
   const introEsc = escapeHtml(page.intro);
-  const ctaLabelEsc = escapeHtml(searchLabel);
   const appUrlEsc = escapeHtml(appUrl);
   const analyticsSlug = JSON.stringify(page.slug).replace(/</g, "\\u003c");
 
@@ -189,9 +237,7 @@ export function renderSeoPage(page: SeoPage, games?: CachedGame[]): string {
   <meta name="twitter:image:alt" content="GameFinder Wayfinder emblem with the message: Find games by what you actually enjoy" />
 
   <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400;0,600;0,700;1,400&family=Castoro+Titling&family=Familjen+Grotesk:wght@400;500;600;700&family=Grenze:wght@500;600;700&display=swap" rel="stylesheet" />
+  ${SEO_FONTS_LINK}
 
   ${jsonLd}
 
@@ -209,11 +255,14 @@ ${SEO_BASE_CSS}
       script.async = true;
       script.src = 'https://www.googletagmanager.com/gtag/js?id=G-P9PX4F6K2Y';
       document.head.appendChild(script);
-      document.querySelectorAll('[data-seo-cta]').forEach(function(link) {
+      document.querySelectorAll('[data-seo-cta], [data-seo-store]').forEach(function(link) {
         link.addEventListener('click', function() {
-          gtag('event', 'seo_open_app', {
+          var store = link.getAttribute('data-seo-store');
+          gtag('event', store ? 'seo_store_click' : 'seo_open_app', {
+            store: store || undefined,
             page_slug: ${analyticsSlug},
-            cta_placement: link.getAttribute('data-seo-cta')
+            cta_placement: link.getAttribute('data-seo-cta'),
+            game_id: link.getAttribute('data-seo-game') || undefined
           });
         });
       });
@@ -221,38 +270,43 @@ ${SEO_BASE_CSS}
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="brand" href="${BASE_URL}/" aria-label="GameFinder home">
-        <span class="brand__name">GameFinder</span>
-        <span class="brand__tagline">Find the game you mean</span>
-      </a>
-      <a class="header-link" href="${appUrlEsc}" data-seo-cta="header">Open the finder <span aria-hidden="true">→</span></a>
-    </div>
-  </header>
+  ${ambientHtml()}
+  ${siteHeaderHtml(BASE_URL, appUrlEsc, ' data-seo-cta="header"')}
 
-  <main class="page-wrap">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="${BASE_URL}/">GameFinder</a>
-      <span class="breadcrumb__divider" aria-hidden="true">◆</span>
-      <span>${escapeHtml(shortTitle(page))}</span>
-    </nav>
-
-    <section class="hero">
-      <p class="eyebrow">A GameFinder field guide</p>
-      <h1>${titleEsc}</h1>
-      <p class="intro">${introEsc}</p>
-      <div class="hero-actions">
-        <a href="${appUrlEsc}" class="cta-button" data-seo-cta="hero" aria-label="${ctaLabelEsc} on GameFinder">
-          <span>${ctaLabelEsc}</span><span class="cta-button__arrow" aria-hidden="true">→</span>
-        </a>
-        ${hasGames ? `<a class="jump-link" href="#top-picks">See the ranked matches ↓</a>` : ""}
+  <main>
+    <section class="hero guide-hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="${BASE_URL}/">GameFinder</a>
+          <span class="breadcrumb__divider" aria-hidden="true">◆</span>
+          <a href="${BASE_URL}/best">Guides</a>
+          <span class="breadcrumb__divider" aria-hidden="true">◆</span>
+          <span>${escapeHtml(shortTitle(page))}</span>
+        </nav>
       </div>
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">A GameFinder field guide</p>
+          <h1>${titleEsc}</h1>
+          <p class="intro">${introEsc}</p>
+          <div class="search-recipe">
+            <ul class="filter-list" aria-label="Current search filters">${filterChips}</ul>
+            <a class="search-plate" href="${appUrlEsc}" data-seo-cta="hero">${SEARCH_ICON}<span>Refine these filters</span></a>
+          </div>
+        </div>
+        ${featuredCovers.length ? `<div class="hero__stage">
+          <nav class="cover-fan" aria-label="Featured ranked games">
+            ${featuredCovers.map((game, index) => `<a class="cover-tile cover-tile--${index === 0 ? "unique" : "epic"}" href="#rank-${games!.indexOf(game) + 1}" aria-label="View ${escapeHtml(game.name)}"><img src="${escapeHtml(game.cover!)}" alt="" width="144" height="192" /><span class="cover-tile__rank" data-rank="${games!.indexOf(game) + 1}" aria-hidden="true"></span></a>`).join("")}
+          </nav>
+          <p class="cover-fan__caption">Top ${featuredCovers.length} matches</p>
+        </div>` : ""}
+      </div>
+      ${SEAL_RULE}
     </section>
 
     ${gameListHtml}
 
-    <div class="lower-grid">
+    <div class="wrap crossroads">
       <section aria-labelledby="related-heading">
         <p class="eyebrow">Continue exploring</p>
         <h2 id="related-heading">Nearby paths</h2>
@@ -274,22 +328,25 @@ ${SEO_BASE_CSS}
       </aside>
     </div>
 
-    <section class="cta-panel" aria-labelledby="cta-heading">
-      <div>
-        <p class="eyebrow">Make the search yours</p>
+    <section class="cta-band" aria-labelledby="cta-heading">
+      <div class="wrap">
+        <div class="cta-band__medallion" aria-hidden="true"></div>
+        <p class="eyebrow" style="justify-content:center">Make the search yours</p>
         <h2 id="cta-heading">Close, but not quite?</h2>
         <p>Add another mechanic, setting, mood, platform, or exclusion. The best discoveries usually live in the combination.</p>
+        <a href="${appUrlEsc}" class="cta-button" data-seo-cta="refine">
+          <span>Refine this search</span><span class="cta-button__arrow" aria-hidden="true">→</span>
+        </a>
       </div>
-      <a href="${appUrlEsc}" class="cta-button" data-seo-cta="refine">
-        <span>Refine this search</span><span class="cta-button__arrow" aria-hidden="true">→</span>
-      </a>
     </section>
-
-    <footer class="site-footer">
-      Game data and ratings are sourced from IGDB. Rankings can change as ratings and the catalog evolve.<br />
-      <a href="${BASE_URL}/">GameFinder</a> searches by the details that matter: mechanics, setting, mood, and style. <a href="${BASE_URL}/best">All guides</a> · <a href="${BASE_URL}/about">About</a>
-    </footer>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      Kinguin links may earn GameFinder a commission. Game data and ratings are sourced from IGDB. Rankings can change as ratings and the catalog evolve.<br />
+      <a href="${BASE_URL}/">GameFinder</a> searches by the details that matter: mechanics, setting, mood, and style. <a href="${BASE_URL}/best">All guides</a> · <a href="${BASE_URL}/about">About</a>
+    </div>
+  </footer>
 </body>
 </html>`;
 }
@@ -328,16 +385,67 @@ export function renderNotFoundPage(): string {
 </html>`;
 }
 
-function guideListHtml(pages: SeoPage[]): string {
-  return pages
-    .map((page) => ({
-      path: seoPagePath(page),
-      label: shortTitle(page).replace(/\s*\(\d{4}\)/, "").replace(/^(Best|Games Like)\s+/, "").replace(/\s+Games$/, ""),
-    }))
-    .sort((a, b) => a.label.localeCompare(b.label))
-    .map(({ path, label }) => `<a href="${BASE_URL}${path}" class="related-link"><span>${escapeHtml(label)}</span></a>`)
-    .join("\n");
+function guideLabel(page: SeoPage): string {
+  return shortTitle(page).replace(/\s*\(\d{4}\)/, "").replace(/^(Best|Games Like)\s+/, "").replace(/\s+Games$/, "");
 }
+
+function sortedGuides(pages: SeoPage[]): { path: string; label: string }[] {
+  return pages
+    .map((page) => ({ path: seoPagePath(page), label: guideLabel(page) }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+}
+
+/** Theme guides grouped under illuminated initials, like an atlas index. */
+function atlasHtml(pages: SeoPage[]): { nav: string; body: string } {
+  const groups = new Map<string, { path: string; label: string }[]>();
+  for (const guide of sortedGuides(pages)) {
+    const first = guide.label.charAt(0).toUpperCase();
+    const key = /[A-Z]/.test(first) ? first : "#";
+    groups.set(key, [...(groups.get(key) ?? []), guide]);
+  }
+  const keys = Array.from(groups.keys());
+  const anchor = (key: string) => (key === "#" ? "atlas-num" : `atlas-${key.toLowerCase()}`);
+  const nav = keys.map((key) => `<a href="#${anchor(key)}">${key}</a>`).join("");
+  const body = keys
+    .map((key) => `<section class="atlas-group" id="${anchor(key)}" aria-label="${key === "#" ? "Numbers" : key}">
+        <h3 class="atlas-initial" aria-hidden="true">${key}</h3>
+        <ul>${groups.get(key)!.map(({ path, label }) => `<li><a href="${BASE_URL}${path}"><span>${escapeHtml(label)}</span></a></li>`).join("")}</ul>
+      </section>`)
+    .join("\n      ");
+  return { nav, body };
+}
+
+const GUIDE_INDEX_CSS = `
+    .index-stats { display: flex; flex-wrap: wrap; gap: 14px; margin: 28px 0 0; padding: 0; list-style: none; }
+    .index-stats li { display: grid; min-width: 150px; padding: 14px 20px 12px; border: 1px solid #5e4f35; background: linear-gradient(160deg, rgba(20,22,19,.8), rgba(8,10,9,.92)), url('/seo-assets/archive-tablet-iron.webp') center / 320px; box-shadow: inset 0 1px rgba(255,244,204,.08), 0 10px 20px rgba(0,0,0,.45); }
+    .index-stats strong { color: #f2dca6; font: 600 38px/1 var(--display); }
+    .index-stats span { margin-top: 4px; color: var(--dim); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .catalog { padding-block: clamp(56px, 7vw, 96px) 0; scroll-margin-top: 70px; }
+    .atlas-nav { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 40px; padding: 12px 0; background: linear-gradient(rgba(6,9,8,.94), rgba(6,9,8,.86)); border-block: 1px solid rgba(168,128,63,.3); backdrop-filter: blur(6px); }
+    .atlas-nav a { --cut: 7px; display: grid; width: 38px; height: 34px; place-items: center; background: linear-gradient(180deg,#1b201c,#0b0f0d); clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% 50%, calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 50%); color: #d6b878; font: 15px var(--title); text-decoration: none; }
+    .atlas-nav a:hover, .atlas-nav a:focus-visible { background: linear-gradient(180deg,#2b4a3b,#12221a); color: var(--emerald-soft); }
+    .atlas { columns: 4 250px; column-gap: clamp(28px, 4vw, 64px); column-rule: 1px solid rgba(119,97,58,.35); }
+    .atlas-group { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; break-inside: avoid; margin-bottom: 30px; scroll-margin-top: 80px; }
+    .atlas-initial { margin: 0; background: linear-gradient(180deg, #6b4f22 0%, #b48a45 30%, #f0cf8a 62%, #fff0c4 82%, #c99a52 100%); color: transparent; font: 58px/1 var(--title); text-align: center; -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 0 #000) drop-shadow(0 0 14px rgba(240,196,110,.12)); }
+    .atlas-group ul { margin: 4px 0 0; padding: 0; list-style: none; }
+    .atlas-group a { display: block; padding: 5px 0; color: #d9cfb5; font: 600 15px/1.35 var(--ui); text-decoration: none; transition: color .15s ease, transform .15s ease; }
+    .atlas-group a:hover, .atlas-group a:focus-visible { color: var(--emerald-soft); transform: translateX(4px); }
+    .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; }
+    .shelf a { position: relative; isolation: isolate; display: flex; min-height: 104px; flex-direction: column; justify-content: center; padding: 20px 24px; color: #f0e3c3; text-decoration: none; transition: transform .18s ease, filter .18s ease; }
+    .shelf a::before { position: absolute; inset: 0; z-index: -1; background: linear-gradient(115deg, rgba(5,9,8,.86), rgba(9,12,11,.62)), url('/seo-assets/archive-tablet-slate.webp') var(--sx, 50%) var(--sy, 50%) / 900px auto no-repeat, #121614; content: ''; }
+    .shelf a::after { position: absolute; inset: 0; border: 23px solid transparent; border-image: url('/seo-assets/game-card-frame-uncommon.webp') 128 / 23px / 3px stretch; content: ''; pointer-events: none; }
+    .shelf a:hover, .shelf a:focus-visible { filter: brightness(1.15); transform: translateY(-2px); }
+    .shelf small { color: #7fd8b4; font: 700 10px var(--ui); letter-spacing: .18em; text-transform: uppercase; }
+    .shelf span { margin-top: 4px; font: 600 24px/1.1 var(--display); text-shadow: 0 1px 2px #000; }
+    @media (max-width: 560px) {
+      .atlas-nav { flex-wrap: nowrap; justify-content: flex-start; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+      .atlas-nav a { width: 32px; height: 30px; flex: none; font-size: 13px; }
+      .atlas { columns: 2; column-gap: 20px; }
+      .atlas-group { grid-template-columns: minmax(0, 1fr); gap: 0; margin-bottom: 22px; }
+      .atlas-initial { font-size: 38px; text-align: left; }
+      .atlas-group a { font-size: 14px; }
+    }
+`;
 
 /** /best: one crawlable page that links to every guide, so none depends on the sitemap alone. */
 export function renderGuideIndexPage(): string {
@@ -345,6 +453,10 @@ export function renderGuideIndexPage(): string {
   const description = "Every GameFinder guide: best games by mechanic, setting and mood, and games like the ones you already love.";
   const best = ALL_SEO_PAGES.filter((page) => page.kind !== "like");
   const like = ALL_SEO_PAGES.filter((page) => page.kind === "like");
+  const atlas = atlasHtml(best);
+  const shelf = sortedGuides(like)
+    .map(({ path, label }, i) => `<li><a href="${BASE_URL}${path}" style="--sx:${(i * 37) % 100}%;--sy:${(i * 61) % 100}%"><small>Games like</small><span>${escapeHtml(label)}</span></a></li>`)
+    .join("\n        ");
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -356,12 +468,10 @@ export function renderGuideIndexPage(): string {
   <meta name="description" content="${description}" />
   <link rel="canonical" href="${BASE_URL}/best" />
   <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400;0,600;0,700;1,400&family=Castoro+Titling&family=Familjen+Grotesk:wght@400;500;600;700&family=Grenze:wght@500;600;700&display=swap" rel="stylesheet" />
+  ${SEO_FONTS_LINK}
   <style>
 ${SEO_BASE_CSS}
-    .guide-index { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 24px; margin-bottom: 48px; }
+${GUIDE_INDEX_CSS}
   </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P9PX4F6K2Y"></script>
   <script>
@@ -372,37 +482,56 @@ ${SEO_BASE_CSS}
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="brand" href="${BASE_URL}/" aria-label="GameFinder home">
-        <span class="brand__name">GameFinder</span>
-        <span class="brand__tagline">Find the game you mean</span>
-      </a>
-      <a class="header-link" href="${BASE_URL}/">Open the finder <span aria-hidden="true">→</span></a>
-    </div>
-  </header>
+  ${ambientHtml()}
+  ${siteHeaderHtml(BASE_URL, `${BASE_URL}/`)}
 
-  <main class="page-wrap">
-    <section class="hero">
-      <p class="eyebrow">GameFinder field guides</p>
-      <h1>All game guides</h1>
-      <p class="intro">${description}</p>
+  <main>
+    <section class="hero index-hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">GameFinder field guides</p>
+          <h1>All game guides</h1>
+          <p class="intro">Explore a setting, a mechanic, or a game you already love. Every guide opens into a search you can shape.</p>
+          <nav class="hero-actions" aria-label="Guide collections"><a class="cta-button" href="#best-games">Browse by theme</a><a class="jump-link" href="#games-like">Browse by game ↓</a></nav>
+          <ul class="index-stats" aria-label="Guide counts">
+            <li><strong>${best.length}</strong><span>Theme guides</span></li>
+            <li><strong>${like.length}</strong><span>Games-like guides</span></li>
+          </ul>
+        </div>
+      </div>
+      ${SEAL_RULE}
     </section>
 
-    <h2>Best games by theme</h2>
-    <nav class="guide-index" aria-label="Best games guides">
-      ${guideListHtml(best)}
-    </nav>
+    <section class="catalog wrap" id="best-games" aria-labelledby="best-games-heading">
+      <div class="rule-heading"><div><h2 id="best-games-heading">Best games by theme</h2><p>Mechanics, settings and moods, A to Z</p></div></div>
+      <nav class="atlas-nav" aria-label="Jump to letter">${atlas.nav}</nav>
+      <nav class="atlas" aria-label="Best games guides">
+      ${atlas.body}
+      </nav>
+    </section>
 
-    <h2>Games like</h2>
-    <nav class="guide-index" aria-label="Games like guides">
-      ${guideListHtml(like)}
-    </nav>
+    <section class="catalog wrap" id="games-like" aria-labelledby="games-like-heading">
+      <div class="rule-heading"><div><h2 id="games-like-heading">Games like</h2><p>Start from a game you already love</p></div></div>
+      <nav aria-label="Games like guides">
+        <ul class="shelf">
+        ${shelf}
+        </ul>
+      </nav>
+    </section>
 
-    <footer class="site-footer">
-      <a href="${BASE_URL}/">GameFinder</a> · <a href="${BASE_URL}/about">About</a>
-    </footer>
+    <section class="cta-band" aria-labelledby="cta-heading">
+      <div class="wrap">
+        <div class="cta-band__medallion" aria-hidden="true"></div>
+        <h2 id="cta-heading">Not on the map yet?</h2>
+        <p>Combine any keywords, genres and platforms in the finder. Guides are only the charted roads.</p>
+        <a href="${BASE_URL}/" class="cta-button"><span>Open GameFinder</span><span class="cta-button__arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><a href="${BASE_URL}/">GameFinder</a> · <a href="${BASE_URL}/about">About</a></div>
+  </footer>
 </body>
 </html>`;
 }

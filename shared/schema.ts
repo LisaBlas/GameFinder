@@ -8,6 +8,14 @@ export type CachedGame = {
   cover?: string;
   rating?: number;
   summary?: string;
+  steamId?: string;
+  developer?: string;
+  year?: number;
+  genres?: string[];
+  /** Game modes and player perspectives, e.g. "Single player", "Third person". */
+  modes?: string[];
+  /** Current platforms, short labels in the app's order (e.g. "PC", "PlayStation 5"). */
+  platforms?: string[];
 };
 
 export const users = pgTable("users", {

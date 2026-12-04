@@ -1,3 +1,4 @@
+import { toCachedGame } from "./services/seoGame";
 import express, { type Express } from "express";
 import { createServer, type Server } from "http";
 import path from "path";
@@ -58,6 +59,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.use('/seo-assets', express.static(path.resolve(import.meta.dirname, 'assets/ui'), seoAssetOptions));
   app.use('/seo-assets', express.static(path.resolve(import.meta.dirname, '../client/src/assets/ui'), seoAssetOptions));
 
+  // Allow the one table texture shared with the SPA at its existing source path.
+  const tableRoot = app.get('env') === 'production' ? 'assets' : '../client/src/assets';
+  app.get('/seo-assets/stone-table.webp', (_req, res) => {
+    res.sendFile(path.resolve(import.meta.dirname, tableRoot, 'stone-table.webp'), seoAssetOptions);
+  });
+
   const seoFallbackCache = new Map<string, { games: CachedGame[]; expiresAt: number }>();
   const seoFallbackPending = new Map<string, Promise<CachedGame[]>>();
   const getLiveSeoGames = (page: SeoPage): Promise<CachedGame[]> => {
@@ -93,19 +100,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const results = await igdbService.searchGames(filters, 'rating', 1, page.seedGameId ? [page.seedGameId] : [], excludeKeywords, false, false, excludeFilters);
-      const games: CachedGame[] = results.slice(0, 10).map((game: any) => {
-        const rawCover = typeof game.cover === 'string' ? game.cover : game.cover?.url;
-        const cover = rawCover
-          ? (rawCover.startsWith('//') ? `https:${rawCover}` : rawCover).replace('/t_thumb/', '/t_cover_big/')
-          : undefined;
-        return {
-          id: game.id,
-          name: game.name,
-          cover,
-          rating: game.rating != null ? Math.round(game.rating) : undefined,
-          summary: game.summary,
-        };
-      });
+      const games: CachedGame[] = results.slice(0, 10).map(toCachedGame);
       seoFallbackCache.set(cacheKey, { games, expiresAt: Date.now() + 6 * 60 * 60 * 1000 });
       return games;
     })().finally(() => seoFallbackPending.delete(cacheKey));
@@ -146,7 +141,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
     res.set('Content-Type', 'text/html');
     res.set('Cache-Control', 'public, max-age=3600');
-    res.send(renderSeoPage(page, cachedGames));
+    const offers = cachedGames?.some(game => game.steamId) ? await getKinguinOffers() : undefined;
+    res.send(renderSeoPage(page, cachedGames, offers ?? undefined));
   };
   // About page — static, server-rendered so crawlers and AI search tools read the facts directly
   app.get('/about', (_req, res) => {
@@ -159,6 +155,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.set('Cache-Control', 'public, max-age=3600');
     res.send(renderGuideIndexPage());
   });
+  app.get('/games-like', (_req, res) => res.redirect(301, '/best#games-like'));
   app.get('/best/:slug', serveSeoPage(SEO_PAGE_MAP));
   app.get('/games-like/:slug', serveSeoPage(LIKE_PAGE_MAP));
 
