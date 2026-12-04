@@ -5,6 +5,8 @@ than 7 days.
 
 ## 2026-12-04
 
+- SEO guide game cards link to Steam and, with a feed match, Kinguin
+  (affiliate). Needs `npm run seo:refresh-cache` to fill `steamId`.
 - Added the `/best` guide index so every SEO page has an internal link; fixed
   guide names being cut at the first hyphen ("Best Souls").
 - SEO pages and Kinguin offers now read in-memory table snapshots instead of

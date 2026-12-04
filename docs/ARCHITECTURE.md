@@ -162,7 +162,8 @@ Key files:
   Regenerate with `npm run seo:generate-like-pages`; do not hand-edit the
   generated file.
 - `server/seoRenderer.ts` — renders full HTML for both SEO page routes.
-  `renderSeoPage(page, games?)` accepts an optional `CachedGame[]` and renders
+  `renderSeoPage(page, games?, offers?)` takes the cached games and the Kinguin
+  offers snapshot and renders
   a fantasy-styled field guide with compact filter plates in the ranked-results
   heading, game cards (cover, rating, summary), related searches, ranking-method disclosure, and
   repeated preconfigured-search CTAs. If the cache is unavailable, the page
@@ -194,6 +195,12 @@ Key files:
 CTA URLs use the existing app param format: `/?kw=cozy,farming&genre=13`.
 Keywords use slugs (`toSlug(name)`); other filters use integer IDs.
 `buildAppUrl()` in `seoPages.ts` builds these from a page's filter config.
+
+Store links: a game with a cached `steamId` gets a Steam link, plus a Kinguin
+affiliate link (`utm_campaign=seo-guide`) when the offers snapshot matches; rows
+without `steamId` show none. Clicks send the app's events
+(`affiliate_outbound_click` for Kinguin, `click` for Steam) with
+`click_source: 'seo_guide'` and `page_slug`.
 
 Analytics: CTA clicks fire a `seo_open_app` GA event with `page_slug` and
 `cta_placement` (`header`, `hero`, or `refine`) via an inline `gtag()` call in

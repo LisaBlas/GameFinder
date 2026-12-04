@@ -7,6 +7,7 @@ import { Share2, Check, Gamepad2, KeyRound } from 'lucide-react';
 import { useFilterSelection } from '../context/FilterContext';
 import { useSavedGames } from '../context/SavedGamesContext';
 import { searchAttribution } from '../lib/funnel';
+import { KINGUIN_REF, steamAppId, withAffiliateTracking, withKinguinRef } from '../../../shared/affiliate';
 import EnebaIconImg from '../assets/icons/eneba.png';
 import G2AIconImg from '../assets/icons/g2a.png';
 import InstantGamingIconImg from '../assets/icons/instantGaming.png';
@@ -124,17 +125,6 @@ const encodeGameTitle = (title: string): string => {
   return encodeURIComponent(title.trim().toLowerCase());
 };
 
-const KINGUIN_REF = '6821d3b3a5047';
-
-const withAffiliateTracking = (url: string, partner: string): string => {
-  const trackedUrl = new URL(url);
-  trackedUrl.searchParams.set('utm_source', 'gamefinder');
-  trackedUrl.searchParams.set('utm_medium', 'affiliate');
-  trackedUrl.searchParams.set('utm_campaign', 'game-card');
-  trackedUrl.searchParams.set('utm_content', partner);
-  return trackedUrl.toString();
-};
-
 const getStablePartnerOffset = (gameId: number, gameTitle: string, partnerCount: number): number => {
   if (partnerCount <= 0) return 0;
   const source = `${gameId}-${gameTitle}`;
@@ -164,14 +154,6 @@ const G2AIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
 const InstantGamingIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
   <img src={InstantGamingIconImg} alt="Instant-Gaming-Store-Icon" {...props} className={`w-5 h-5 object-contain ${props.className || ''}`} />
 );
-
-// A feed match is a deep link to the exact product; it needs the same partner
-// ref as the search link or the click earns nothing.
-const withKinguinRef = (offerUrl: string): string => {
-  const url = new URL(offerUrl);
-  url.searchParams.set('r', KINGUIN_REF);
-  return withAffiliateTracking(url.toString(), 'kinguin');
-};
 
 const getAffiliateLinks = (gameTitle: string) => {
   const encodedTitle = encodeGameTitle(gameTitle);
@@ -251,14 +233,12 @@ const GameCard: React.FC<GameCardProps> = ({ game, isSelected, onSelect, fullscr
   useEffect(() => {
     const fetchSteamPrice = async () => {
       if (!isSelected || hasLoadedSteamPrice) return;
-      const steamEntry = game.external_games?.find(eg => eg.external_game_source === 1);
-      if (!steamEntry?.url) { setHasLoadedSteamPrice(true); return; }
-      const match = steamEntry.url.match(/\/app\/(\d+)/);
-      if (!match) { setHasLoadedSteamPrice(true); return; }
+      const appId = steamAppId(game.external_games);
+      if (!appId) { setHasLoadedSteamPrice(true); return; }
       try {
         const [priceResp, offerResp] = await Promise.all([
-          fetch(`/api/steam-price?appId=${match[1]}`),
-          fetch(`/api/kinguin-offer?appId=${match[1]}`).catch(() => null),
+          fetch(`/api/steam-price?appId=${appId}`),
+          fetch(`/api/kinguin-offer?appId=${appId}`).catch(() => null),
         ]);
         if (priceResp.ok) setSteamPrice(await priceResp.json());
         if (offerResp?.ok) setKinguinOffer((await offerResp.json()).offer ?? null);

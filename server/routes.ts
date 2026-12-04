@@ -7,6 +7,7 @@ import { createCountCache } from "./services/countCache";
 import { getGraphSlice, getHiddenGems, knownKeywordIds } from "./services/keywordGraph";
 import { createFacetService } from "./services/facetCache";
 import { createSnapshot } from "./services/snapshotCache";
+import { toCachedGame } from "./services/cachedGame";
 import keywordsRouter from "./routes/keywords";
 import { SEO_PAGE_MAP, LIKE_PAGE_MAP, seoCacheKey, type SeoPage } from "./seoPages";
 import { renderSeoPage, renderNotFoundPage, renderSitemap, renderGuideIndexPage } from "./seoRenderer";
@@ -93,19 +94,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const results = await igdbService.searchGames(filters, 'rating', 1, page.seedGameId ? [page.seedGameId] : [], excludeKeywords, false, false, excludeFilters);
-      const games: CachedGame[] = results.slice(0, 10).map((game: any) => {
-        const rawCover = typeof game.cover === 'string' ? game.cover : game.cover?.url;
-        const cover = rawCover
-          ? (rawCover.startsWith('//') ? `https:${rawCover}` : rawCover).replace('/t_thumb/', '/t_cover_big/')
-          : undefined;
-        return {
-          id: game.id,
-          name: game.name,
-          cover,
-          rating: game.rating != null ? Math.round(game.rating) : undefined,
-          summary: game.summary,
-        };
-      });
+      const games: CachedGame[] = results.slice(0, 10).map(toCachedGame);
       seoFallbackCache.set(cacheKey, { games, expiresAt: Date.now() + 6 * 60 * 60 * 1000 });
       return games;
     })().finally(() => seoFallbackPending.delete(cacheKey));
@@ -146,7 +135,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
     res.set('Content-Type', 'text/html');
     res.set('Cache-Control', 'public, max-age=3600');
-    res.send(renderSeoPage(page, cachedGames));
+    res.send(renderSeoPage(page, cachedGames, await getKinguinOffers()));
   };
   // About page — static, server-rendered so crawlers and AI search tools read the facts directly
   app.get('/about', (_req, res) => {

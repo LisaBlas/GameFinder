@@ -73,3 +73,26 @@ test("the guide index links to every SEO page and keeps hyphenated names whole",
   assert.match(html, /<span>Souls-like<\/span>/);
   assert.match(renderSitemap(), /<loc>https:\/\/gamefinder-app\.com\/best<\/loc>/);
 });
+
+test("guide cards link to Steam and, with a feed match, to Kinguin with the referral ID", () => {
+  const offers = new Map([["620", { priceEur: 4.5, url: "https://www.kinguin.net/category/1/portal-2?currency=EUR" }]]);
+  const html = renderSeoPage(page, [
+    { id: 1, name: 'Portal "2"', steamId: "620" },
+    { id: 2, name: "No Offer", steamId: "400" },
+    { id: 3, name: "Old Row" },
+  ], offers);
+
+  assert.equal((html.match(/data-store="steam"/g) ?? []).length, 2);
+  assert.equal((html.match(/data-store="kinguin"/g) ?? []).length, 1);
+  assert.match(html, /href="https:\/\/store\.steampowered\.com\/app\/620\/"/);
+  assert.match(html, /currency=EUR&amp;r=6821d3b3a5047&amp;utm_source=gamefinder&amp;utm_medium=affiliate&amp;utm_campaign=seo-guide/);
+  assert.match(html, /from €4\.50/);
+  assert.match(html, /data-game-name="Portal &quot;2&quot;"/);
+  assert.match(html, /class="affiliate-note"/);
+});
+
+test("guide cards from rows without a Steam ID render with no store links", () => {
+  const html = renderSeoPage(page, [{ id: 3, name: "Old Row" }], new Map());
+  assert.match(html, /Old Row/);
+  assert.doesNotMatch(html, /class="store-link|class="affiliate-note"/);
+});

@@ -1,8 +1,12 @@
 import { type SeoPage, type SeoFilter, buildAppUrl, seoPagePath, SEO_PAGES, ALL_SEO_PAGES } from "./seoPages";
 import { SEO_BASE_CSS } from "./seoStyles";
 import type { CachedGame } from "../shared/schema.js";
+import { withKinguinRef } from "../shared/affiliate.js";
 
 const BASE_URL = "https://gamefinder-app.com";
+
+/** Kinguin offers by Steam app ID (the `kinguin_offers` snapshot). */
+export type KinguinOffers = ReadonlyMap<string, { priceEur: number; url: string }>;
 
 function escapeHtml(str: string): string {
   return str
@@ -43,7 +47,21 @@ function relatedLinkHtml(slug: string): string {
   </a>`;
 }
 
-function gameCardHtml(game: CachedGame, position: number): string {
+function storeLinksHtml(game: CachedGame, offers?: KinguinOffers): string {
+  const steamId = game.steamId;
+  if (!steamId || !/^\d+$/.test(steamId)) return "";
+  const name = escapeHtml(game.name);
+  const data = (store: string) => `data-store="${store}" data-game-id="${game.id}" data-game-name="${name}"`;
+  const steam = `<a class="store-link" href="https://store.steampowered.com/app/${steamId}/" target="_blank" rel="noopener" ${data("steam")} aria-label="View ${name} on Steam">Steam</a>`;
+  const offer = offers?.get(steamId);
+  const price = offer?.priceEur.toFixed(2);
+  const kinguin = offer
+    ? `<a class="store-link store-link--affiliate" href="${escapeHtml(withKinguinRef(offer.url, "seo-guide"))}" target="_blank" rel="sponsored nofollow noopener" ${data("kinguin")} data-price="${price}" aria-label="${name} on Kinguin, from €${price} (affiliate link)">Kinguin <span>from €${price}</span></a>`
+    : "";
+  return `<div class="store-links">${steam}${kinguin}</div>`;
+}
+
+function gameCardHtml(game: CachedGame, position: number, offers?: KinguinOffers): string {
   const name = escapeHtml(game.name);
   const coverImg = game.cover
     ? `<img class="game-cover" src="${escapeHtml(game.cover)}" alt="Cover art for ${name}" loading="lazy" width="96" height="128" />`
@@ -65,6 +83,7 @@ function gameCardHtml(game: CachedGame, position: number): string {
       </div>
       ${game.rating != null ? `<meta itemprop="aggregateRating" content="${game.rating}" />` : ""}
       ${summary}
+      ${storeLinksHtml(game, offers)}
     </div>
   </article>`;
 }
@@ -118,7 +137,7 @@ function buildJsonLd(page: SeoPage, games?: CachedGame[]): string {
   return `<script type="application/ld+json">${safeJsonLd(collectionPage)}</script>\n<script type="application/ld+json">${safeJsonLd(webApp)}</script>`;
 }
 
-export function renderSeoPage(page: SeoPage, games?: CachedGame[]): string {
+export function renderSeoPage(page: SeoPage, games?: CachedGame[], offers?: KinguinOffers): string {
   const appUrl = buildAppUrl(page.filters);
   const canonicalUrl = `${BASE_URL}${seoPagePath(page)}`;
   const searchLabel = page.searchLabel ?? "Find these games";
@@ -126,6 +145,10 @@ export function renderSeoPage(page: SeoPage, games?: CachedGame[]): string {
   const relatedLinks = page.relatedSlugs.map(relatedLinkHtml).filter(Boolean).join("\n");
   const jsonLd = buildJsonLd(page, games);
   const hasGames = Boolean(games?.length);
+  const hasAffiliateLinks = Boolean(games?.some((game) => game.steamId && offers?.has(game.steamId)));
+  const affiliateNotice = hasAffiliateLinks
+    ? `<p class="affiliate-note">Kinguin links are affiliate links: GameFinder may earn a commission, at no extra cost to you. Kinguin keys come from third-party sellers, so check the activation region before you buy. Prices are updated daily and can change.</p>`
+    : "";
   const gameListHtml = hasGames
     ? `<section class="games-section" id="top-picks" aria-labelledby="games-heading">
         <div class="section-heading">
@@ -138,8 +161,9 @@ export function renderSeoPage(page: SeoPage, games?: CachedGame[]): string {
           </div>
           <p class="section-note">Matched to every filter shown here, then ordered by player rating.</p>
         </div>
+        ${affiliateNotice}
         <div class="games-grid">
-          ${games!.map((game, index) => gameCardHtml(game, index + 1)).join("\n")}
+          ${games!.map((game, index) => gameCardHtml(game, index + 1, offers)).join("\n")}
         </div>
       </section>`
     : `<section class="empty-state" aria-labelledby="live-results-heading">
@@ -204,6 +228,36 @@ ${SEO_BASE_CSS}
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-P9PX4F6K2Y');
+    // Store links. Delegated, so a click before the page finishes loading still counts.
+    function trackStoreClick(event) {
+      if (event.type === 'auxclick' && event.button !== 1) return;
+      var link = event.target.closest && event.target.closest('a[data-store]');
+      if (!link) return;
+      var data = link.dataset;
+      if (data.store === 'kinguin') {
+        gtag('event', 'affiliate_outbound_click', {
+          affiliate_partner: 'Kinguin',
+          game_id: Number(data.gameId),
+          game_name: data.gameName,
+          link_position: 'primary',
+          link_kind: 'product',
+          offer_price_eur: Number(data.price),
+          click_source: 'seo_guide',
+          page_slug: ${analyticsSlug}
+        });
+      } else {
+        gtag('event', 'click', {
+          event_category: 'External_Link',
+          event_label: 'official_Steam',
+          game_title: data.gameName,
+          store_type: 'official',
+          click_source: 'seo_guide',
+          page_slug: ${analyticsSlug}
+        });
+      }
+    }
+    document.addEventListener('click', trackStoreClick);
+    document.addEventListener('auxclick', trackStoreClick);
     window.addEventListener('load', function() {
       var script = document.createElement('script');
       script.async = true;

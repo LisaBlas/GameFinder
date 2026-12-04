@@ -8,6 +8,7 @@ export type CachedGame = {
   cover?: string;
   rating?: number;
   summary?: string;
+  steamId?: string; // absent on rows cached before store links
 };
 
 export const users = pgTable("users", {
