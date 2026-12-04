@@ -72,7 +72,9 @@ Durable decisions and context not derivable from source alone.
    ID matches a Kinguin feed offer (`/api/kinguin-offer`), Kinguin moves to
    the top of the partners and shows "from €X" with a deep link; unmatched
    games keep the per-game rotation. Kinguin clicks carry `link_kind`
-   (`product`/`search`) and `offer_price_eur` on the GA4 event.
+   (`product`/`search`) and `offer_price_eur` on the GA4 event. GA4 receipt of
+   `affiliate_outbound_click` confirmed in the property's Events report on
+   2026-12-04.
 9. **Saved games** — users can save/unsave games from cards and open the
    saved-games panel from mobile and desktop headers.
 10. **Quality filters** — `FilterBar` exposes `Has studio`
