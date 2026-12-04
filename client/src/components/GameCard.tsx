@@ -720,7 +720,7 @@ const GameCard: React.FC<GameCardProps> = ({ game, isSelected, onSelect, fullscr
   );
 
   return (
-    <div className={`game-card-shell game-card-shell-rarity-${rarity ?? 'common'} relative group ${!fullscreen && !isSelected ? 'h-full' : ''} ${fullscreen ? 'game-card-shell-fullscreen pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-0' : ''} ${isSelected ? `game-card-shell-selected game-card-shell-expand-${desktopExpandDirection}` : ''}`}>
+    <div className={`game-card-shell game-card-shell-rarity-${rarity ?? 'common'} relative group ${!fullscreen && !isSelected ? 'h-full' : ''} ${fullscreen ? 'game-card-shell-fullscreen pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-0' : ''} ${isSelected ? `game-card-shell-selected${fullscreen ? '' : ` game-card-shell-expand-${desktopExpandDirection}`}` : ''}`}>
       {fullscreen && (
         <div className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-slate-700/40 bg-[#111312]/95 px-3 py-2 backdrop-blur-sm md:hidden">
           <h2 className="min-w-0 flex-1 truncate pr-1 text-sm font-semibold text-white">{game.name}</h2>
