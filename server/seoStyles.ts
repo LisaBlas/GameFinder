@@ -364,6 +364,8 @@ export const SEO_BASE_CSS = `
       .game-rank { left: 34px; min-width: 38px; height: 44px; font-size: 16px; }
     }
 
+    .affiliate-note { max-width: 72ch; margin: 44px auto 0; color: var(--dim); font-size: 12px; line-height: 1.5; text-align: center; }
+
     .empty-state { display: flex; align-items: center; gap: 22px; margin-block: 64px; border: 30px solid transparent; border-image: url('/seo-assets/relic/raster/panel-frame-9slice.webp') 176 / 36px / 3px stretch; background: linear-gradient(rgba(5,11,9,.9),rgba(5,11,9,.95)), url('/seo-assets/relic/raster/relic-chassis.webp') center / cover; padding: 10px 18px; box-shadow: 0 16px 38px rgba(0,0,0,.42); }
     .empty-state__sigil { width: 64px; height: 64px; flex: none; background: url('/seo-assets/relic/raster/corner-medallion.webp') center / contain no-repeat; }
     .empty-state h2 { margin-bottom: 0; font: 600 clamp(26px, 3vw, 34px) var(--display); }

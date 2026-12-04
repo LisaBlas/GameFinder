@@ -105,8 +105,8 @@ function gameCardHtml(game: CachedGame, position: number, matched: SeoFilter[], 
         <div class="game-actions">
           <a href="/?seed=${game.id}" class="search-plate search-plate--card" data-seo-cta="similar" data-seo-game="${game.id}" aria-label="Find games like ${name}">${SEARCH_ICON}<span>Find similar games</span></a>
           <span class="game-stores">
-            <a href="${escapeHtml(steam)}" class="store-link" data-seo-store="Steam" data-seo-game="${game.id}">${game.steamId ? "Steam" : "Search Steam"} <span aria-hidden="true">↗</span></a>
-            <a href="${escapeHtml(kinguin)}" class="store-link" rel="sponsored" data-seo-store="Kinguin" data-seo-game="${game.id}">${offer ? "Kinguin offer" : "Search Kinguin"} <span aria-hidden="true">↗</span></a>
+            <a href="${escapeHtml(steam)}" class="store-link" target="_blank" rel="noopener" data-seo-store="Steam" data-seo-game="${game.id}">${game.steamId ? "Steam" : "Search Steam"} <span aria-hidden="true">↗</span></a>
+            <a href="${escapeHtml(kinguin)}" class="store-link" target="_blank" rel="sponsored nofollow noopener" data-seo-store="Kinguin" data-seo-game="${game.id}">${offer ? "Kinguin offer" : "Search Kinguin"} <span aria-hidden="true">↗</span></a>
           </span>
         </div>
         ${facts ? `<details class="game-details">
@@ -189,6 +189,7 @@ export function renderSeoPage(page: SeoPage, games?: CachedGame[], offers?: Read
         <div class="games-grid">
           ${games!.map((game, index) => gameCardHtml(game, index + 1, matchedFilters, game.steamId ? offers?.get(game.steamId) : undefined)).join("\n")}
         </div>
+        <p class="affiliate-note">Kinguin links are affiliate links: GameFinder may earn a commission, at no extra cost to you. Kinguin keys come from third-party sellers, so check the activation region before you buy.</p>
       </section>`
     : `<section class="empty-state wrap" aria-labelledby="live-results-heading">
         <span class="empty-state__sigil" aria-hidden="true"></span>

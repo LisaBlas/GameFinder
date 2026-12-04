@@ -185,7 +185,8 @@ Key files:
   the body beside the cover. Header: title, developer · year, a dim platform
   line, a gold score (the only gold). Body: a 1–2 sentence summary
   (`shortSummary`), one gold Search-plate CTA ("Find similar games", same
-  `frame-cta.svg` plate as the hero), quiet Steam/Kinguin text links, and a
+  `frame-cta.svg` plate as the hero), quiet Steam/Kinguin text links (Kinguin is
+  `rel="sponsored nofollow"`; an affiliate note closes the ranked list), and a
   closed "Why it matches" `<details>` with Matches / Genre / Play tags. The
   face is plain dark; frame edges are thin and dimmed while the corners keep
   full size (two masked border-image layers). Genres, modes and platforms come

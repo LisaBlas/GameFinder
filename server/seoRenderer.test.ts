@@ -58,7 +58,7 @@ test("guide cards prefer known product destinations and preserve the affiliate r
   const html = renderSeoPage(page, [game], new Map([["123", { url: "https://www.kinguin.net/category/999/test" }]]));
   assert.match(html, /href="https:\/\/store\.steampowered\.com\/app\/123\/"/);
   assert.match(html, /kinguin\.net\/category\/999\/test\?r=6821d3b3a5047/);
-  assert.match(html, /rel="sponsored"/);
+  assert.match(html, /rel="sponsored nofollow noopener"/);
   assert.match(html, /A &amp; B · 2020/);
 });
 
@@ -93,4 +93,28 @@ test("the guide index links to every SEO page and keeps hyphenated names whole",
   }
   assert.match(html, /<span>Souls-like<\/span>/);
   assert.match(renderSitemap(), /<loc>https:\/\/gamefinder-app\.com\/best<\/loc>/);
+});
+
+test("guide cards link to Steam and Kinguin with the referral ID, and disclose the affiliate link", () => {
+  const offers = new Map([["620", { url: "https://www.kinguin.net/category/1/portal-2?currency=EUR" }]]);
+  const html = renderSeoPage(page, [
+    { id: 1, name: 'Portal "2"', steamId: "620" },
+    { id: 2, name: "No Offer", steamId: "400" },
+    { id: 3, name: "Old Row" },
+  ], offers);
+
+  assert.equal((html.match(/data-seo-store="Steam"/g) ?? []).length, 3);
+  assert.equal((html.match(/data-seo-store="Kinguin"/g) ?? []).length, 3);
+  assert.match(html, /href="https:\/\/store\.steampowered\.com\/app\/620\/"/);
+  assert.match(html, /store\.steampowered\.com\/search\/\?term=Old%20Row/);
+  assert.match(html, /currency=EUR&amp;r=6821d3b3a5047&amp;utm_source=gamefinder&amp;utm_medium=affiliate&amp;utm_campaign=seo-guide/);
+  assert.match(html, /Kinguin offer/);
+  assert.equal((html.match(/Search Kinguin/g) ?? []).length, 2);
+  assert.match(html, /rel="sponsored nofollow noopener"/);
+  assert.match(html, /class="affiliate-note"/);
+});
+
+test("guide pages without games show no affiliate note", () => {
+  const html = renderSeoPage(page, [], new Map());
+  assert.doesNotMatch(html, /class="affiliate-note"/);
 });

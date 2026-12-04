@@ -19,3 +19,9 @@ export function kinguinSearchUrl(title: string, campaign = 'game-card'): string 
   const query = encodeURIComponent(title.trim().toLowerCase());
   return withKinguinRef(`https://kinguin.net/catalogsearch/result/index/?q=${query}`, campaign);
 }
+
+/** Steam app ID from IGDB `external_games` (source 1 = Steam). */
+export const steamAppId = (
+  externalGames: ReadonlyArray<{ external_game_source?: number; url?: string }> | undefined,
+): string | undefined =>
+  externalGames?.find((game) => game.external_game_source === 1)?.url?.match(/\/app\/(\d+)/)?.[1];

@@ -1,4 +1,4 @@
-import { withAffiliateTracking, withKinguinRef, kinguinSearchUrl } from '../../../shared/storeLinks';
+import { withAffiliateTracking, withKinguinRef, kinguinSearchUrl, steamAppId } from '../../../shared/storeLinks';
 import { similarGameFilters } from '../lib/similarGameFilters';
 import React, { useEffect, useRef, useState } from 'react';
 // Global analytics variable (if present)
@@ -234,14 +234,12 @@ const GameCard: React.FC<GameCardProps> = ({ game, isSelected, onSelect, fullscr
   useEffect(() => {
     const fetchSteamPrice = async () => {
       if (!isSelected || hasLoadedSteamPrice) return;
-      const steamEntry = game.external_games?.find(eg => eg.external_game_source === 1);
-      if (!steamEntry?.url) { setHasLoadedSteamPrice(true); return; }
-      const match = steamEntry.url.match(/\/app\/(\d+)/);
-      if (!match) { setHasLoadedSteamPrice(true); return; }
+      const appId = steamAppId(game.external_games);
+      if (!appId) { setHasLoadedSteamPrice(true); return; }
       try {
         const [priceResp, offerResp] = await Promise.all([
-          fetch(`/api/steam-price?appId=${match[1]}`),
-          fetch(`/api/kinguin-offer?appId=${match[1]}`).catch(() => null),
+          fetch(`/api/steam-price?appId=${appId}`),
+          fetch(`/api/kinguin-offer?appId=${appId}`).catch(() => null),
         ]);
         if (priceResp.ok) setSteamPrice(await priceResp.json());
         if (offerResp?.ok) setKinguinOffer((await offerResp.json()).offer ?? null);
