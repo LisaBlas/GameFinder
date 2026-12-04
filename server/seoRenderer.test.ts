@@ -96,7 +96,7 @@ test("the guide index links to every SEO page and keeps hyphenated names whole",
 });
 
 test("guide cards link to Steam and Kinguin with the referral ID, and disclose the affiliate link", () => {
-  const offers = new Map([["620", { url: "https://www.kinguin.net/category/1/portal-2?currency=EUR" }]]);
+  const offers = new Map([["620", { url: "https://www.kinguin.net/category/1/portal-2?currency=EUR", priceEur: 4.5 }]]);
   const html = renderSeoPage(page, [
     { id: 1, name: 'Portal "2"', steamId: "620" },
     { id: 2, name: "No Offer", steamId: "400" },
@@ -112,6 +112,34 @@ test("guide cards link to Steam and Kinguin with the referral ID, and disclose t
   assert.equal((html.match(/Search Kinguin/g) ?? []).length, 2);
   assert.match(html, /rel="sponsored nofollow noopener"/);
   assert.match(html, /class="affiliate-note"/);
+  assert.match(html, /data-affiliate-game="Portal &quot;2&quot;" data-link-kind="product" data-offer-price="4.5"/);
+  assert.equal((html.match(/data-link-kind="search"/g) ?? []).length, 2);
+  assert.equal((html.match(/data-affiliate-game="/g) ?? []).length, 3);
+  assert.match(html, /gtag\('event', 'affiliate_outbound_click'/);
+});
+
+test("the guide click script sends affiliate clicks and Steam clicks as different events", () => {
+  const html = renderSeoPage(page, [{ id: 1, name: "Portal 2", steamId: "620" }]);
+  const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]).find(code => code.includes("gtag("))!;
+  const link = (attrs: Record<string, string>) => {
+    let click = () => {};
+    return {
+      getAttribute: (key: string) => attrs[key] ?? null,
+      addEventListener: (_: string, handler: () => void) => { click = handler; },
+      click: () => click(),
+    };
+  };
+  const kinguin = link({ "data-seo-store": "Kinguin", "data-seo-game": "1", "data-affiliate-game": "Portal 2", "data-link-kind": "search" });
+  const steam = link({ "data-seo-store": "Steam", "data-seo-game": "1" });
+  const window = { dataLayer: [] as ArrayLike<unknown>[], addEventListener: (_: string, load: () => void) => load() };
+  const document = { createElement: () => ({}), head: { appendChild: () => {} }, querySelectorAll: () => [kinguin, steam] };
+  new Function("window", "document", "dataLayer", script)(window, document, window.dataLayer = []);
+  kinguin.click();
+  steam.click();
+
+  const events = window.dataLayer.map(args => Array.from(args)).filter(args => args[0] === "event");
+  assert.deepEqual(events.map(args => args[1]), ["affiliate_outbound_click", "seo_store_click"]);
+  assert.partialDeepStrictEqual(events[0][2], { affiliate_partner: "Kinguin", game_id: 1, link_position: "seo_guide", link_kind: "search" });
 });
 
 test("guide pages without games show no affiliate note", () => {

@@ -60,7 +60,7 @@ function shortSummary(text: string, limit = 170): string {
 
 const SCORE_LABEL = (rating: number) => (rating >= 90 ? "Exceptional" : rating >= 80 ? "Great" : rating >= 70 ? "Good" : "Mixed");
 
-function gameCardHtml(game: CachedGame, position: number, matched: SeoFilter[], offer?: { url: string }): string {
+function gameCardHtml(game: CachedGame, position: number, matched: SeoFilter[], offer?: { url: string; priceEur?: number }): string {
   const name = escapeHtml(game.name);
   const gameUrl = `/?game=${encodeURIComponent(String(game.id))}`;
   const coverImg = game.cover
@@ -106,7 +106,7 @@ function gameCardHtml(game: CachedGame, position: number, matched: SeoFilter[], 
           <a href="/?seed=${game.id}" class="search-plate search-plate--card" data-seo-cta="similar" data-seo-game="${game.id}" aria-label="Find games like ${name}">${SEARCH_ICON}<span>Find similar games</span></a>
           <span class="game-stores">
             <a href="${escapeHtml(steam)}" class="store-link" target="_blank" rel="noopener" data-seo-store="Steam" data-seo-game="${game.id}">${game.steamId ? "Steam" : "Search Steam"} <span aria-hidden="true">↗</span></a>
-            <a href="${escapeHtml(kinguin)}" class="store-link" target="_blank" rel="sponsored nofollow noopener" data-seo-store="Kinguin" data-seo-game="${game.id}">${offer ? "Kinguin offer" : "Search Kinguin"} <span aria-hidden="true">↗</span></a>
+            <a href="${escapeHtml(kinguin)}" class="store-link" target="_blank" rel="sponsored nofollow noopener" data-seo-store="Kinguin" data-seo-game="${game.id}" data-affiliate-game="${name}" data-link-kind="${offer ? "product" : "search"}"${offer?.priceEur != null ? ` data-offer-price="${offer.priceEur}"` : ""}>${offer ? "Kinguin offer" : "Search Kinguin"} <span aria-hidden="true">↗</span></a>
           </span>
         </div>
         ${facts ? `<details class="game-details">
@@ -170,7 +170,7 @@ function buildJsonLd(page: SeoPage, games?: CachedGame[]): string {
   return `<script type="application/ld+json">${safeJsonLd(collectionPage)}</script>\n<script type="application/ld+json">${safeJsonLd(webApp)}</script>`;
 }
 
-export function renderSeoPage(page: SeoPage, games?: CachedGame[], offers?: ReadonlyMap<string, { url: string }>): string {
+export function renderSeoPage(page: SeoPage, games?: CachedGame[], offers?: ReadonlyMap<string, { url: string; priceEur?: number }>): string {
   const appUrl = buildAppUrl(page.filters);
   const canonicalUrl = `${BASE_URL}${seoPagePath(page)}`;
   const filterChips = page.filters.map(filterChipHtml).join("\n");
@@ -259,6 +259,21 @@ ${SEO_BASE_CSS}
       document.querySelectorAll('[data-seo-cta], [data-seo-store]').forEach(function(link) {
         link.addEventListener('click', function() {
           var store = link.getAttribute('data-seo-store');
+          var affiliateGame = link.getAttribute('data-affiliate-game');
+          if (affiliateGame !== null) {
+            // Same event and parameters as the app's GameCard, so all revenue clicks share one report.
+            var price = link.getAttribute('data-offer-price');
+            gtag('event', 'affiliate_outbound_click', {
+              affiliate_partner: store,
+              game_id: Number(link.getAttribute('data-seo-game')),
+              game_name: affiliateGame,
+              link_position: 'seo_guide',
+              link_kind: link.getAttribute('data-link-kind'),
+              offer_price_eur: price ? Number(price) : undefined,
+              page_slug: ${analyticsSlug}
+            });
+            return;
+          }
           gtag('event', store ? 'seo_store_click' : 'seo_open_app', {
             store: store || undefined,
             page_slug: ${analyticsSlug},

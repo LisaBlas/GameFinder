@@ -224,7 +224,9 @@ Keywords use slugs (`toSlug(name)`); other filters use integer IDs.
 
 Analytics: CTA clicks fire a `seo_open_app` GA event with `page_slug` and
 `cta_placement` (`header`, `hero`, or `refine`) via an inline `gtag()` call in
-the rendered HTML. Affiliate marketplace buttons in
+the rendered HTML. Guide-page Steam links fire `seo_store_click`. Guide-page
+Kinguin links fire `affiliate_outbound_click` with
+`link_position: seo_guide`. Affiliate marketplace buttons in
 `GameCard.tsx` fire `affiliate_outbound_click` with partner, game, and
 primary/alternate-placement dimensions; this is the GA4 event to mark as a
 key event for affiliate-click conversion reporting.
