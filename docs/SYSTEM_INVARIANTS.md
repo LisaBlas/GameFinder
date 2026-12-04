@@ -167,3 +167,9 @@ a key does NOT activate. `kinguinFeed.ts` keeps Steam `GAME` keys with at
 most `MAX_RESTRICTED_COUNTRIES` (15) excluded countries, cheapest wins. Games
 Kinguin sells only as accounts, Altergift, or on other platforms (e.g.
 Bloodborne, PS4-only) have no match and keep the plain search link.
+
+## A built server does not read `DATABASE_URL` from `.env`
+In `dist/index.js`, `server/db.ts` runs before `dotenv.config()`, so `db` is
+null when the variable exists only in `.env`. Render sets real environment
+variables and is not affected. Previews (`npm run start`) therefore run without
+Neon: SEO pages use the live IGDB fallback and show no Kinguin offers.
