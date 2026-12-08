@@ -644,9 +644,9 @@ const MANUAL_SEO_PAGES: SeoPage[] = [
   },
   {
     slug: "physics-games",
-    title: "Best Physics Games - Where Simulation Is the Mechanic",
+    title: "Best Physics Games - Sandbox, Puzzle and Simulation",
     description:
-      "Discover the best physics-driven games. Find sandbox, simulation, and action titles where realistic physics isn't just visual polish - it's the core system you play with.",
+      "Discover the best physics games and physics-driven games. Find sandbox, simulation, and action titles where realistic physics isn't just visual polish - it's the core system you play with.",
     intro:
       "In the best physics games, the engine is the designer. Mass, friction, and momentum create emergent scenarios no level designer could script. These are games where you prod the system and then ride whatever chaos comes back at you.",
     filters: [
@@ -1009,6 +1009,97 @@ const MANUAL_SEO_PAGES: SeoPage[] = [
     ],
     relatedSlugs: ["story-rich-narrative-games", "atmospheric-horror-games", "horror-games"],
     searchLabel: "Find melancholic games",
+  },
+  {
+    slug: "speedrun-games",
+    title: "Best Speedrun Games - Built for Fast Runs and Fast Resets",
+    description:
+      "The best speedrun games: tight movement, short levels, instant restarts and built-in timers. Find speed run games in every genre, from platformers to roguelikes.",
+    intro:
+      "Speedrunning rewards games with consistent rules, responsive controls and fast restarts. Good speedrun games share those traits: short levels or clear route choices, movement you can master, and no long loading between attempts. Many add a timer, ghost replays or leaderboards. Pair speedrun games with a genre such as platformer or action using the filters.",
+    filters: [
+      { category: "Keywords", id: 5962, name: "Speedrun" },
+    ],
+    relatedSlugs: ["precision-platforming-games", "parkour-games", "die-and-retry-games", "2d-platformer-games"],
+    searchLabel: "Find speedrun games",
+  },
+  {
+    slug: "wrestling-games",
+    title: "Best Wrestling Games - Pro Wrestling, Brawls and Grappling",
+    description:
+      "The best wrestling games: pro wrestling sims, create-a-wrestler modes, tag-team brawlers and grappling fighters. Filter by platform, genre and play style.",
+    intro:
+      "Wrestling games cover a wide range: licensed pro wrestling sims with rosters and storylines, arcade brawlers built on slams and tag teams, and management games where you book the show. What links them is grappling. Holds, throws and reversals matter more than long combos. Add a fighting or sports genre in the filters to narrow the list.",
+    filters: [
+      { category: "Keywords", id: 234, name: "Wrestling" },
+    ],
+    relatedSlugs: ["boxing-games", "martial-arts-games", "melee-games", "sports-manager-games"],
+    searchLabel: "Find wrestling games",
+  },
+  {
+    slug: "horse-games",
+    title: "Best Horse Games - Riding, Caring and Racing",
+    description:
+      "The best horse games: riding sims, horse care and ranch games, racing, and open-world adventures with mounts. Filter by platform and tone.",
+    intro:
+      "Horse games come in three main types: care and ranch games where you raise and train horses, riding and racing games built around handling, and adventures where a horse is your main way to travel. Some are calm and made for younger players; others focus on open-world exploration or mounted combat. Use the filters to pick the tone you want.",
+    filters: [
+      { category: "Keywords", id: 44765, name: "Horse" },
+    ],
+    relatedSlugs: ["pets-games", "animal-games", "horse-archery-games", "wild-west-games", "cozy-farming-games"],
+    searchLabel: "Find horse games",
+  },
+  {
+    slug: "monster-truck-games",
+    title: "Best Monster Truck Games - Crush, Race and Stunt",
+    description:
+      "The best monster truck games: arena stunt racing, freestyle, off-road destruction and arcade driving. Filter by platform and play mode.",
+    intro:
+      "Monster truck games center on big wheels, big jumps and destruction. Most are arcade racers or freestyle stunt games set in arenas, and a few add off-road or demolition modes. Handling is often loose and forgiving, so they suit short sessions. Add a platform or game mode filter to narrow the list.",
+    filters: [
+      { category: "Keywords", id: 625, name: "Monster Truck" },
+    ],
+    relatedSlugs: ["truck-games", "rc-vehicle-games", "vehicle-combat-games", "motorcycle-games", "destructible-environment-games"],
+    searchLabel: "Find monster truck games",
+  },
+  {
+    slug: "ww1-games",
+    title: "Best WW1 Games - Trench Warfare and the Great War",
+    description:
+      "The best World War 1 games: trench warfare, strategy, shooters, air combat and story games set in the Great War. Find WW1 games by genre and platform.",
+    intro:
+      "World War 1 games are rarer than World War 2 games, and they tend to focus on what makes the war different: trenches, gas, stalemate and the human cost. You will find first-person shooters, grand strategy, air combat and narrative games told from a soldier's view. Use the filters to choose between action and strategy.",
+    filters: [
+      { category: "Keywords", id: 29, name: "WW1" },
+    ],
+    relatedSlugs: ["modern-military-games", "alternative-history-games", "siege-warfare-games", "true-story-games", "naval-warfare-games"],
+    searchLabel: "Find WW1 games",
+  },
+  {
+    slug: "skiing-games",
+    title: "Best Skiing Games - Ski, Snowboard and Winter Sports",
+    description:
+      "The best skiing games and ski games: slope racing, freestyle tricks, snowboarding and winter sports sims. Filter by platform and play style.",
+    intro:
+      "Skiing games range from realistic downhill and slalom sims to arcade freestyle and trick games, and many also cover snowboarding and other winter sports. Some are relaxed open-slope games; others are about timing and clean lines. Filter by platform to see what you can play.",
+    filters: [
+      { category: "Keywords", id: 917, name: "Skiing" },
+    ],
+    relatedSlugs: ["skateboard-games", "bicycle-games", "parkour-games", "peaceful-exploration-games", "boxing-games"],
+    searchLabel: "Find skiing games",
+  },
+  {
+    slug: "restaurant-games",
+    title: "Best Restaurant Games - Cook, Manage and Run Your Own",
+    description:
+      "The best restaurant games: cooking rush games, restaurant tycoon management and cozy kitchen sims. Find games where you cook, serve and grow a restaurant.",
+    intro:
+      "Restaurant games split into two styles. Cooking games are fast and about time pressure: take orders, prepare dishes and serve before customers leave. Management games are slower: design the menu, hire staff and grow the business. Cozy versions put atmosphere before pressure. Use the filters to pick the pace.",
+    filters: [
+      { category: "Keywords", id: 38859, name: "Restaurant" },
+    ],
+    relatedSlugs: ["cooking-games", "shopkeeper-games", "life-sim-games", "cozy-games", "relaxing-simulation-games"],
+    searchLabel: "Find restaurant games",
   },
 ];
 

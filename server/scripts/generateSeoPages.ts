@@ -21,6 +21,8 @@ const COVERED_SLUGS = new Set([
   'time-travel-games', 'melee-games', 'martial-arts-games', 'duels-games',
   'gardening-games', // hand-tuned titles/descriptions live in seoPages.ts
   'alchemy-games', 'soviet-union-games', 'melancholic-games',
+  'speedrun-games', 'wrestling-games', 'horse-games', 'monster-truck-games', 'ww1-games',
+  'skiing-games', 'restaurant-games', // hand-tuned for Search Console queries stuck at position 25+
 ]);
 
 function toSlug(name: string): string {

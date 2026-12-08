@@ -31,19 +31,6 @@ export const GENERATED_SEO_PAGES: SeoPage[] = [
     searchLabel: "Find billiards games",
   },
   {
-    slug: "wrestling-games",
-    title: "Best Wrestling Games - Dedicated Mechanics, Real Skill Ceiling",
-    description:
-      "Find the best wrestling games. Use GameFinder's keyword and platform filters to find Wrestling games that match your playstyle and skill level.",
-    intro:
-      "The best Wrestling games understand what makes the real thing compelling: the rhythm, the reads, the specific physical vocabulary. They translate that into a system you can practice and improve at, not just button-mash through.",
-    filters: [
-      { category: "Keywords", id: 234, name: "Wrestling" },
-    ],
-    relatedSlugs: ["cozy-games", "pixel-art-games", "2d-platformer-games"],
-    searchLabel: "Find wrestling games",
-  },
-  {
     slug: "boxing-games",
     title: "Best Boxing Games - Dedicated Mechanics, Real Skill Ceiling",
     description:
@@ -55,19 +42,6 @@ export const GENERATED_SEO_PAGES: SeoPage[] = [
     ],
     relatedSlugs: ["pixel-art-games", "2d-platformer-games", "relaxing-simulation-games"],
     searchLabel: "Find boxing games",
-  },
-  {
-    slug: "skiing-games",
-    title: "Best Skiing Games - Dedicated Mechanics, Real Skill Ceiling",
-    description:
-      "Find the best skiing games. Use GameFinder's keyword and platform filters to find Skiing games that match your playstyle and skill level.",
-    intro:
-      "There's a particular satisfaction to games built around a single sport or activity — the mechanics get room to breathe and develop a real skill ceiling. Skiing games are where developers actually care about getting the movement, timing, and decision-making right.",
-    filters: [
-      { category: "Keywords", id: 917, name: "Skiing" },
-    ],
-    relatedSlugs: ["2d-platformer-games", "relaxing-simulation-games", "cozy-games"],
-    searchLabel: "Find skiing games",
   },
   {
     slug: "bowling-games",
@@ -473,19 +447,6 @@ export const GENERATED_SEO_PAGES: SeoPage[] = [
     searchLabel: "Find precision platforming games",
   },
   {
-    slug: "speedrun-games",
-    title: "Best Speedrun Games - The Challenge Is the Whole Point",
-    description:
-      "Find the best speedrun games. Filter by genre and mood to find Speedrun games that deliver the specific challenge you're after.",
-    intro:
-      "Speedrun isn't a side feature in these games — it's the design center. They're built to test a specific kind of skill or decision-making and structured to make every session meaningful.",
-    filters: [
-      { category: "Keywords", id: 5962, name: "Speedrun" },
-    ],
-    relatedSlugs: ["roguelike-games", "permadeath-games", "parkour-games"],
-    searchLabel: "Find speedrun games",
-  },
-  {
     slug: "crafting-games",
     title: "Best Crafting Games - Where the System Actually Matters",
     description:
@@ -603,19 +564,6 @@ export const GENERATED_SEO_PAGES: SeoPage[] = [
     searchLabel: "Find dating sim games",
   },
   {
-    slug: "restaurant-games",
-    title: "Best Restaurant Games - Simulate, Manage, and Master",
-    description:
-      "Find the best restaurant games. Use GameFinder's simulation and genre filters to find Restaurant games with the right depth and tone.",
-    intro:
-      "There's a particular kind of engagement in Restaurant games: mastery over a specific set of rules, satisfaction through small completions, and a feedback loop that rewards the players who pay attention.",
-    filters: [
-      { category: "Keywords", id: 38859, name: "Restaurant" },
-    ],
-    relatedSlugs: ["cozy-games", "cozy-farming-games", "relaxing-simulation-games"],
-    searchLabel: "Find restaurant games",
-  },
-  {
     slug: "sports-manager-games",
     title: "Best Sports Manager Games - Simulate, Manage, and Master",
     description:
@@ -666,32 +614,6 @@ export const GENERATED_SEO_PAGES: SeoPage[] = [
     ],
     relatedSlugs: ["sci-fi-games", "open-world-exploration-games", "survival-crafting-games"],
     searchLabel: "Find rc vehicle games",
-  },
-  {
-    slug: "horse-games",
-    title: "Best Horse Games - Real Feel, Real Mechanics",
-    description:
-      "Find the best horse games. Filter by setting and game type to find Horse games with the right mix of authenticity and fun.",
-    intro:
-      "There's a dedicated audience for Horse games — players who want the specific feel of operating that vehicle, whether that means the satisfaction of a well-executed maneuver, a long-haul run done right, or combat built around what makes it interesting.",
-    filters: [
-      { category: "Keywords", id: 44765, name: "Horse" },
-    ],
-    relatedSlugs: ["open-world-exploration-games", "survival-crafting-games", "space-exploration-games"],
-    searchLabel: "Find horse games",
-  },
-  {
-    slug: "monster-truck-games",
-    title: "Best Monster Truck Games - Real Feel, Real Mechanics",
-    description:
-      "Find the best monster truck games. Filter by setting and game type to find Monster Truck games with the right mix of authenticity and fun.",
-    intro:
-      "Good Monster Truck games respect the source material. The physics, the constraints, the specific skills required — they don't just use the vehicle as a skin on a generic engine, they build mechanics around what makes operating it interesting.",
-    filters: [
-      { category: "Keywords", id: 625, name: "Monster Truck" },
-    ],
-    relatedSlugs: ["survival-crafting-games", "space-exploration-games", "sci-fi-games"],
-    searchLabel: "Find monster truck games",
   },
   {
     slug: "helicopter-games",
@@ -1212,19 +1134,6 @@ export const GENERATED_SEO_PAGES: SeoPage[] = [
     ],
     relatedSlugs: ["story-rich-narrative-games", "medieval-rpg-games", "open-world-exploration-games"],
     searchLabel: "Find feudal japan games",
-  },
-  {
-    slug: "ww1-games",
-    title: "Best WW1 Games - A Setting That Earns Its Place",
-    description:
-      "Find the best ww1 games. Use GameFinder to filter by genre, tone, and mechanics to find WW1 games that use the era well.",
-    intro:
-      "There's a specific texture to WW1 games that comes from treating the era with genuine interest rather than just raiding it for aesthetic. The world has its own rules, and the best games in this category let those rules into the design.",
-    filters: [
-      { category: "Keywords", id: 29, name: "WW1" },
-    ],
-    relatedSlugs: ["open-world-exploration-games", "dark-fantasy-rpg-games", "fantasy-rpg-games"],
-    searchLabel: "Find ww1 games",
   },
   {
     slug: "alternative-history-games",
