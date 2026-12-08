@@ -1140,6 +1140,45 @@ const MANUAL_SEO_PAGES: SeoPage[] = [
     relatedSlugs: ["mystery-adventure-games", "puzzle-mystery-games", "point-and-click-adventure-games", "victorian-games", "from-a-book-games"],
     searchLabel: "Find Sherlock Holmes games",
   },
+  {
+    slug: "scp-games",
+    title: "Best SCP Games - Containment, Horror and Foundation Lore",
+    description:
+      "The best SCP games: SCP Foundation horror, containment breach, monster escape and lore-based games. Find SCP games by genre and scariness.",
+    intro:
+      "SCP games are based on the SCP Foundation, a shared online fiction project about strange objects and creatures kept in containment. Most are first-person horror games where something has escaped and you must survive or get out. Others are investigation or management games. Use the filters to choose how scary you want it.",
+    filters: [
+      { category: "Keywords", id: 39890, name: "SCP" },
+    ],
+    relatedSlugs: ["horror-games", "atmospheric-horror-games", "creepy-games", "backrooms-games", "jump-scares-games"],
+    searchLabel: "Find SCP games",
+  },
+  {
+    slug: "slender-games",
+    title: "Best Slender Games - Slender Man Horror and Similar Survival Games",
+    description:
+      "The best Slender games: Slender Man horror, collect-the-pages games and first-person survival where something stalks you in the dark. Find Slender-style games.",
+    intro:
+      "Slender games come from the Slender Man legend. The classic setup is first person, in a dark forest or building, with no weapons and a figure that stalks you while you collect objects. Many spinoffs and clones copy that structure, and some add story. Use the filters to find the one with the tone you want.",
+    filters: [
+      { category: "Keywords", id: 19488, name: "Slender" },
+    ],
+    relatedSlugs: ["horror-games", "creepy-games", "jump-scares-games", "scp-games", "haunted-house-games"],
+    searchLabel: "Find Slender games",
+  },
+  {
+    slug: "ancient-china-games",
+    title: "Best Ancient China Games - Dynasties, Martial Arts and Imperial History",
+    description:
+      "The best Ancient China games: dynasty strategy, martial arts, city building and adventures set in imperial China. Find ancient China games by genre and platform.",
+    intro:
+      "Ancient China games cover dynasties, warring states, martial arts and legend. You will find grand strategy and city building, action games built on martial arts, and adventure and role-playing games that draw on history and myth. Use the filters to choose between a historical setting and a mythic one.",
+    filters: [
+      { category: "Keywords", id: 1909, name: "Ancient China" },
+    ],
+    relatedSlugs: ["chinese-myths-games", "ancient-japan-games", "feudal-japan-games", "martial-arts-games", "middle-ages-games"],
+    searchLabel: "Find ancient China games",
+  },
 ];
 
 export const SEO_PAGES: SeoPage[] = [...MANUAL_SEO_PAGES, ...GENERATED_SEO_PAGES];

@@ -928,19 +928,6 @@ export const GENERATED_SEO_PAGES: SeoPage[] = [
     searchLabel: "Find ancient greece games",
   },
   {
-    slug: "ancient-china-games",
-    title: "Best Ancient China Games - A Setting That Earns Its Place",
-    description:
-      "Find the best ancient china games. Use GameFinder to filter by genre, tone, and mechanics to find Ancient China games that use the era well.",
-    intro:
-      "There's a specific texture to Ancient China games that comes from treating the era with genuine interest rather than just raiding it for aesthetic. The world has its own rules, and the best games in this category let those rules into the design.",
-    filters: [
-      { category: "Keywords", id: 1909, name: "Ancient China" },
-    ],
-    relatedSlugs: ["open-world-exploration-games", "dark-fantasy-rpg-games", "fantasy-rpg-games"],
-    searchLabel: "Find ancient china games",
-  },
-  {
     slug: "ancient-japan-games",
     title: "Best Ancient Japan Games - A Setting That Earns Its Place",
     description:
@@ -1526,19 +1513,6 @@ export const GENERATED_SEO_PAGES: SeoPage[] = [
     searchLabel: "Find board game adaptation games",
   },
   {
-    slug: "scp-games",
-    title: "Best SCP Games - For Players Who Get the Reference",
-    description:
-      "Find the best scp games. Use GameFinder to find SCP games for players who already know the lore.",
-    intro:
-      "SCP has an internet-native identity that games either capture or miss entirely. The best examples understand the source material well enough to extend it — to add something the original posts, videos, or memes couldn't provide.",
-    filters: [
-      { category: "Keywords", id: 39890, name: "SCP" },
-    ],
-    relatedSlugs: ["atmospheric-horror-games", "cozy-horror-games", "roguelike-games"],
-    searchLabel: "Find scp games",
-  },
-  {
     slug: "memes-games",
     title: "Best Memes Games - For Players Who Get the Reference",
     description:
@@ -1576,19 +1550,6 @@ export const GENERATED_SEO_PAGES: SeoPage[] = [
     ],
     relatedSlugs: ["horror-games", "atmospheric-horror-games", "cozy-horror-games"],
     searchLabel: "Find rage game games",
-  },
-  {
-    slug: "slender-games",
-    title: "Best Slender Games - For Players Who Get the Reference",
-    description:
-      "Find the best slender games. Use GameFinder to find Slender games for players who already know the lore.",
-    intro:
-      "Games built around Slender are playing to a specific audience that already knows the lore, the jokes, or the frustration. When they work, they're among the most culturally specific games you'll find.",
-    filters: [
-      { category: "Keywords", id: 19488, name: "Slender" },
-    ],
-    relatedSlugs: ["atmospheric-horror-games", "cozy-horror-games", "roguelike-games"],
-    searchLabel: "Find slender games",
   },
   {
     slug: "hand-drawn-games",

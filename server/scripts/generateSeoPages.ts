@@ -23,6 +23,7 @@ const COVERED_SLUGS = new Set([
   'alchemy-games', 'soviet-union-games', 'melancholic-games',
   'speedrun-games', 'wrestling-games', 'horse-games', 'monster-truck-games', 'ww1-games',
   'skiing-games', 'restaurant-games', 'text-adventure-games', 'ancient-egypt-games',
+  'scp-games', 'slender-games', 'ancient-china-games',
   'sherlock-holmes-games', // hand-tuned for Search Console queries stuck at position 25+
 ]);
 
