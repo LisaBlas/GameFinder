@@ -190,11 +190,11 @@ const MANUAL_SEO_PAGES: SeoPage[] = [
   },
   {
     slug: "city-builder-games",
-    title: "Best City Builder Games - Plan, Build, and Manage Thriving Cities",
+    title: "Best City Builder Games - Plan, Build and Manage Your City",
     description:
-      "Discover the best city builder games. Filter by strategy mechanics, simulation depth, and setting to find your next urban planning obsession - from medieval towns to sci-fi megacities.",
+      "The best city builder games: city planning, resource management and town building, from medieval villages to sci-fi cities. Filter by era and platform.",
     intro:
-      "Few things are as satisfying as watching a city come to life under your hand. City builders reward patience, planning, and the compulsive urge to optimize one more district before you log off.",
+      "City builders split into two kinds. Sandbox games let you design freely, with roads, zones and traffic to tune. Scenario games add budgets, disasters and goals. Some focus on supply chains, others on one medieval town. All of them reward patience, planning and the urge to optimize one more district before you log off. Use the filters to pick the era and the depth.",
     filters: [
       { category: "Keywords", id: 3533, name: "City Builder" },
       { category: "Keywords", id: 606, name: "Resource Management" },
@@ -205,11 +205,11 @@ const MANUAL_SEO_PAGES: SeoPage[] = [
   },
   {
     slug: "puzzle-mystery-games",
-    title: "Best Puzzle Mystery Games - Investigate, Deduce, Uncover the Truth",
+    title: "Best Mystery Puzzle Games - Detective, Whodunit and Deduction",
     description:
-      "Find the best mystery puzzle games. Use keyword filters for detective, investigation, and narrative-driven to discover compelling whodunits and mind-bending mystery adventures.",
+      "The best mystery puzzle games: detective games, whodunits and deduction puzzles. Find mystery games where you gather clues and solve the case yourself.",
     intro:
-      "The best mystery games treat you as an equal - they lay out the evidence and trust you to piece it together. Whether you're a detective, an amateur sleuth, or just someone who stumbled into a crime, the satisfaction of the solve is real.",
+      "Mystery puzzle games let you solve the case yourself. Some are detective games with interviews and evidence boards, some are whodunits with a closed cast of suspects, and some hide the answer inside object and logic puzzles. The best ones lay out the evidence and trust you to piece it together. Use the filters to choose between a story-led investigation and a harder deduction puzzle.",
     filters: [
       { category: "Keywords", id: 215, name: "detective" },
       { category: "Keywords", id: 1439, name: "Narrative Driven" },
@@ -603,11 +603,11 @@ const MANUAL_SEO_PAGES: SeoPage[] = [
   },
   {
     slug: "music-rhythm-games",
-    title: "Best Music & Rhythm Games - Play the Beat, Feel the Music",
+    title: "Best Rhythm Games - Music Games Where You Play the Beat",
     description:
-      "Discover the best music and rhythm games. From high-precision arcade challenges to story-driven musical experiences, find games where the soundtrack is the mechanic.",
+      "The best rhythm games and music games: beat-matching arcade games, rhythm action, and story games where the soundtrack is the mechanic. Filter by platform and style.",
     intro:
-      "Rhythm games collapse the distance between listener and player. When inputs lock to the beat, every note you hit feels musical and every miss feels physical. The best ones don't just play music at you - they teach you to hear it in a completely new way.",
+      "Rhythm games close the distance between listener and player. Some are arcade games with strict timing and score chasing. Others mix rhythm with action, adventure or puzzle play, so the beat drives movement and combat. When inputs lock to the music, every note you hit feels musical. Use the filters to choose between a high-precision challenge and a relaxed musical experience.",
     filters: [
       { category: "Keywords", id: 4137, name: "Music & Rhythm" },
       { category: "Keywords", id: 1687, name: "Music Based" },
@@ -801,11 +801,11 @@ const MANUAL_SEO_PAGES: SeoPage[] = [
   },
   {
     slug: "animal-games",
-    title: "Best Games Where You Play as an Animal",
+    title: "Best Animal Games - Play as a Cat, Fox, Bird and More",
     description:
-      "Discover the best games where you play as an animal. From cats and foxes to birds and deer, find games that put you inside a creature's perspective and make it mean something.",
+      "The best animal games: play as an animal, raise pets, or care for wildlife. Find games where you play as a cat, fox, bird or deer, and cozy animal sims.",
     intro:
-      "Playing as an animal reframes everything. The scale of the world shifts, the rules of movement change, and the things that matter — warmth, territory, instinct — are different. The best animal protagonist games don't just put you in a smaller body; they build an experience that couldn't work any other way.",
+      "Animal games fall into three groups: games where you play as the animal, games where you care for animals such as pets, farms and sanctuaries, and games where an animal is your companion. This page leans toward the first group. Playing as an animal changes everything. The scale of the world shifts, the movement rules change, and what matters is different: warmth, territory, instinct. The best of these games build an experience that could not work any other way.",
     filters: [
       { category: "Keywords", id: 153, name: "animals" },
       { category: "Keywords", id: 1115, name: "animal-based" },
@@ -848,11 +848,11 @@ const MANUAL_SEO_PAGES: SeoPage[] = [
   },
   {
     slug: "ghost-games",
-    title: "Best Ghost Games - Haunt, Possess, and Unravel the Afterlife",
+    title: "Best Ghost Games - Haunted Houses, Ghost Hunts and Spirit Worlds",
     description:
-      "Find the best ghost games: atmospheric titles where you play as, interact with, or investigate ghosts. From spooky puzzles to narrative hauntings, discover games built around the spirit world.",
+      "The best ghost games: play as a ghost, hunt ghosts, or investigate hauntings. Spooky, atmospheric and story-driven ghost games, filtered by tone and platform.",
     intro:
-      "Ghost games occupy a space between horror and melancholy. At their best, they use the premise to explore loss, unfinished business, and what it feels like to inhabit a world you no longer fully belong to. Whether you're the ghost doing the haunting or the person trying to understand one, these games use the supernatural to say something real.",
+      "Ghost games let you play three roles: the ghost doing the haunting, the investigator hunting one, or the person trying to understand a haunting. They sit between horror and melancholy. At their best they use the supernatural to explore loss, unfinished business and a world you no longer fully belong to. Use the filters to choose between scary and gentle.",
     filters: [
       { category: "Keywords", id: 16, name: "ghosts" },
       { category: "Keywords", id: 1697, name: "Atmospheric" },
@@ -879,11 +879,11 @@ const MANUAL_SEO_PAGES: SeoPage[] = [
   },
   {
     slug: "dragon-games",
-    title: "Best Dragon Games - Fly, Breathe Fire, and Rule the Skies",
+    title: "Best Dragon Games - Play as a Dragon, Ride One or Fight One",
     description:
-      "Find the best dragon games: fly as a dragon, raise one, or face them in battle. From open-world flight to dark fantasy epics, discover games where dragons are more than backdrop.",
+      "The best dragon games: play as a dragon, ride or raise dragons, or fight them. Find dragon games by genre, from fantasy RPGs and flight games to strategy.",
     intro:
-      "Dragons are one of gaming's oldest obsessions - and the best dragon games earn that obsession by making the creature feel real. Whether you're the dragon yourself (flight mechanics, fire breath, the terrifying scale of your own wingspan) or a rider in a world defined by them, these games understand that a dragon isn't just a boss. It's an entire world logic.",
+      "Dragon games give the creature one of three roles. In some you are the dragon, with flight, fire breath and the scale of your own wingspan. In others you ride, hatch or raise one. In the rest, dragons are the enemy, from a single boss to a world built around them. The best games make the dragon feel like part of the world's logic, not just a big target. Use the filters to pick the role and the genre.",
     filters: [
       { category: "Keywords", id: 332, name: "dragons" },
       { category: "Keywords", id: 1065, name: "dragon" },
@@ -910,11 +910,11 @@ const MANUAL_SEO_PAGES: SeoPage[] = [
   },
   {
     slug: "life-sim-games",
-    title: "Best Life Simulation Games - Live Another Life, Your Way",
+    title: "Best Life Sim Games - Live Another Life, Your Way",
     description:
-      "Find the best life simulation games. Build routines, form relationships, manage time, and inhabit a life that runs on its own logic. Life sims are about the long game.",
+      "The best life simulation games and life sims: build routines, form relationships, manage time and shape a life. Cozy and realistic life sim games to find.",
     intro:
-      "Life sims are slow games that ask big questions. What do you do when you have no quest marker? What does a well-lived virtual day look like? The best life simulation games don't fill every moment with content - they give you a world with enough texture that you fill it yourself, and somehow that feels like the most meaningful thing you've done all week.",
+      "Life sims are slow games that ask big questions. What do you do when you have no quest marker? Some let you design a person and a home; others drop you into a village, a job or a new town. The best life simulation games don't fill every moment with content. They give you a world with enough texture that you fill it yourself, and that feels meaningful. Use the filters to choose between cozy and realistic.",
     filters: [
       { category: "Keywords", id: 43, name: "life simulation" },
       { category: "Keywords", id: 2084, name: "Relaxing" },
@@ -1100,6 +1100,45 @@ const MANUAL_SEO_PAGES: SeoPage[] = [
     ],
     relatedSlugs: ["cooking-games", "shopkeeper-games", "life-sim-games", "cozy-games", "relaxing-simulation-games"],
     searchLabel: "Find restaurant games",
+  },
+  {
+    slug: "text-adventure-games",
+    title: "Best Text Adventure Games - Interactive Fiction and Parser Games",
+    description:
+      "The best text adventure games: interactive fiction, parser games and choice-based stories told mostly in words. Find text adventures by genre and platform.",
+    intro:
+      "Text adventures tell stories through words. Parser games take typed commands such as \"open door\". Choice-based games let you pick from menus. Both fit mystery, fantasy, horror and comedy, and most are short enough to finish in a few evenings. Use the filters to pick a genre or tone.",
+    filters: [
+      { category: "Keywords", id: 4260, name: "Text Adventure" },
+    ],
+    relatedSlugs: ["story-rich-narrative-games", "puzzle-mystery-games", "mystery-adventure-games", "choices-matter-games", "dialogue-choices-games"],
+    searchLabel: "Find text adventure games",
+  },
+  {
+    slug: "ancient-egypt-games",
+    title: "Best Ancient Egypt Games - Pyramids, Pharaohs and the Nile",
+    description:
+      "The best Ancient Egypt games: city builders, adventures and strategy games set among pyramids, pharaohs and the Nile. Find Egypt games by genre and platform.",
+    intro:
+      "Ancient Egypt suits city builders, strategy, adventure and puzzle games, and some mix in myth and the afterlife. Some games aim for history; others use pharaohs and tombs as fantasy. Use the filters to choose between a historical setting and a mythic one.",
+    filters: [
+      { category: "Keywords", id: 421, name: "Ancient Egypt" },
+    ],
+    relatedSlugs: ["ancient-rome-games", "ancient-greece-games", "greek-myths-games", "city-builder-games", "prehistoric-games"],
+    searchLabel: "Find Ancient Egypt games",
+  },
+  {
+    slug: "sherlock-holmes-games",
+    title: "Best Sherlock Holmes Games - Detective Adventures and Case Files",
+    description:
+      "The best Sherlock Holmes games: detective adventures, investigation puzzles and case-file games built around Holmes's deduction. Find them by platform.",
+    intro:
+      "Sherlock Holmes games are mostly investigation games. You collect clues, question witnesses and connect evidence to name the culprit. Most are point-and-click or third-person adventures, and some give you a deduction board to link clues yourself. Use the filters to find the ones with real detective work.",
+    filters: [
+      { category: "Keywords", id: 256, name: "Sherlock Holmes" },
+    ],
+    relatedSlugs: ["mystery-adventure-games", "puzzle-mystery-games", "point-and-click-adventure-games", "victorian-games", "from-a-book-games"],
+    searchLabel: "Find Sherlock Holmes games",
   },
 ];
 

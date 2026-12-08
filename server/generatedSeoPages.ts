@@ -96,19 +96,6 @@ export const GENERATED_SEO_PAGES: SeoPage[] = [
     searchLabel: "Find linear games",
   },
   {
-    slug: "text-adventure-games",
-    title: "Best Text Adventure Games - One Design Philosophy, Done Right",
-    description:
-      "Find the best text adventure games. Use GameFinder's mechanic and mood filters to find Text Adventure games with exactly the design depth you're after.",
-    intro:
-      "Text Adventure is a design philosophy, not just a feature. Games built around it attract players who specifically want that structural commitment — and deliver something you can't get from a more conventional approach.",
-    filters: [
-      { category: "Keywords", id: 4260, name: "Text Adventure" },
-    ],
-    relatedSlugs: ["story-rich-narrative-games", "roguelite-games", "puzzle-mystery-games"],
-    searchLabel: "Find text adventure games",
-  },
-  {
     slug: "tower-defense-games",
     title: "Best Tower Defense Games - One Design Philosophy, Done Right",
     description:
@@ -941,19 +928,6 @@ export const GENERATED_SEO_PAGES: SeoPage[] = [
     searchLabel: "Find ancient greece games",
   },
   {
-    slug: "ancient-egypt-games",
-    title: "Best Ancient Egypt Games - A Setting That Earns Its Place",
-    description:
-      "Find the best ancient egypt games. Use GameFinder to filter by genre, tone, and mechanics to find Ancient Egypt games that use the era well.",
-    intro:
-      "The best Ancient Egypt games earn their setting. The historical or speculative context isn't just window dressing — it shapes the mechanics, the stakes, and what the game is actually about.",
-    filters: [
-      { category: "Keywords", id: 421, name: "Ancient Egypt" },
-    ],
-    relatedSlugs: ["medieval-rpg-games", "open-world-exploration-games", "dark-fantasy-rpg-games"],
-    searchLabel: "Find ancient egypt games",
-  },
-  {
     slug: "ancient-china-games",
     title: "Best Ancient China Games - A Setting That Earns Its Place",
     description:
@@ -1459,19 +1433,6 @@ export const GENERATED_SEO_PAGES: SeoPage[] = [
     ],
     relatedSlugs: ["story-rich-narrative-games", "mystery-adventure-games", "point-and-click-adventure-games"],
     searchLabel: "Find true story games",
-  },
-  {
-    slug: "sherlock-holmes-games",
-    title: "Best Sherlock Holmes Games - Adaptations That Earn Their Existence",
-    description:
-      "Find the best sherlock holmes games. Filter by genre and tone to find Sherlock Holmes adaptations that justify their existence.",
-    intro:
-      "Sherlock Holmes games vary widely in quality. Some treat the source as a coat of paint on a generic game; the good ones translate it into mechanics that feel native — where being in that world actually changes how you play.",
-    filters: [
-      { category: "Keywords", id: 256, name: "Sherlock Holmes" },
-    ],
-    relatedSlugs: ["mystery-adventure-games", "point-and-click-adventure-games", "puzzle-mystery-games"],
-    searchLabel: "Find sherlock holmes games",
   },
   {
     slug: "from-a-book-games",

@@ -22,7 +22,8 @@ const COVERED_SLUGS = new Set([
   'gardening-games', // hand-tuned titles/descriptions live in seoPages.ts
   'alchemy-games', 'soviet-union-games', 'melancholic-games',
   'speedrun-games', 'wrestling-games', 'horse-games', 'monster-truck-games', 'ww1-games',
-  'skiing-games', 'restaurant-games', // hand-tuned for Search Console queries stuck at position 25+
+  'skiing-games', 'restaurant-games', 'text-adventure-games', 'ancient-egypt-games',
+  'sherlock-holmes-games', // hand-tuned for Search Console queries stuck at position 25+
 ]);
 
 function toSlug(name: string): string {
