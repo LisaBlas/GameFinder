@@ -99,7 +99,6 @@ function gameCardHtml(game: CachedGame, position: number, matched: SeoFilter[], 
         </div>
         ${score}
       </header>
-      ${game.rating != null ? `<meta itemprop="aggregateRating" content="${game.rating}" />` : ""}
       <div class="game-body">
         ${game.summary ? `<p class="game-summary">${escapeHtml(shortSummary(game.summary))}</p>` : ""}
         <div class="game-actions">
@@ -148,9 +147,6 @@ function buildJsonLd(page: SeoPage, games?: CachedGame[]): string {
           "@type": "VideoGame",
           name: game.name,
           ...(game.cover ? { image: game.cover } : {}),
-          ...(game.rating != null
-            ? { aggregateRating: { "@type": "AggregateRating", ratingValue: game.rating, bestRating: 100 } }
-            : {}),
         },
       })),
     };
