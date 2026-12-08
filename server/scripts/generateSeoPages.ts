@@ -24,6 +24,7 @@ const COVERED_SLUGS = new Set([
   'speedrun-games', 'wrestling-games', 'horse-games', 'monster-truck-games', 'ww1-games',
   'skiing-games', 'restaurant-games', 'text-adventure-games', 'ancient-egypt-games',
   'scp-games', 'slender-games', 'ancient-china-games',
+  'hip-hop-games', 'gothic-games', 'from-a-manga-games', 'greek-myths-games', 'sports-manager-games',
   'sherlock-holmes-games', // hand-tuned for Search Console queries stuck at position 25+
 ]);
 

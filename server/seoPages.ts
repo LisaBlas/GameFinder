@@ -279,11 +279,11 @@ const MANUAL_SEO_PAGES: SeoPage[] = [
   },
   {
     slug: "medieval-rpg-games",
-    title: "Best Medieval RPG Games - Swords, Magic, and Kingdom Intrigue",
+    title: "Best Medieval RPG Games - Knights, Kingdoms and Sorcery",
     description:
-      "Discover the best medieval RPG games. Filter by setting, mechanics, and mood to find knightly epics, dark sorcery tales, and gritty historical fantasy adventures.",
+      "The best medieval RPGs: knightly epics, kingdom intrigue, dark sorcery and gritty historical fantasy. Find medieval RPG games by mood, mechanics and platform.",
     intro:
-      "Cobblestone streets, flickering torches, feudal politics, and magic that costs something. Medieval RPGs offer a particular kind of weight - history-adjacent worlds with rules that feel earned.",
+      "Medieval RPGs split into two kinds: historical games with realistic swords, sieges and politics, and fantasy games where magic costs something. Cobblestone streets, flickering torches and feudal intrigue give these worlds weight: history-adjacent settings with rules that feel earned. Use the filters to choose between grounded and magical.",
     filters: [
       { category: "Keywords", id: 151, name: "Medieval" },
       { category: "Keywords", id: 226, name: "Magic" },
@@ -724,11 +724,11 @@ const MANUAL_SEO_PAGES: SeoPage[] = [
   },
   {
     slug: "duels-games",
-    title: "Best Dueling Games - One on One, Every Move Counts",
+    title: "Best Duel Games - Dueling Games Where Every Move Counts",
     description:
-      "Find the best dueling games where one-on-one combat is the core experience. From swordfighting sims to honor-based showdowns, discover games that make every duel feel like chess at speed.",
+      "The best duel games and dueling games: one-on-one combat, swordfighting sims and honor-based showdowns. Find games where every duel feels like chess at speed.",
     intro:
-      "A duel is the purest form of combat: no allies, no cover, just two opponents reading each other until one makes the decisive mistake. The best dueling games build entire philosophies around that dynamic - the tension of the standoff, the commitment of the first move, and the earned finality of the last.",
+      "Duel games put you one-on-one with no allies and no cover. Some are sword-fighting sims with directional blocks and parries, others are standoffs, fighting games or boss duels. A duel is the purest form of combat: two opponents reading each other until one makes the decisive mistake. The best games build the whole design around that tension.",
     filters: [
       { category: "Keywords", id: 4860, name: "Duels" },
       { category: "Keywords", id: 4891, name: "Melee" },
@@ -1178,6 +1178,71 @@ const MANUAL_SEO_PAGES: SeoPage[] = [
     ],
     relatedSlugs: ["chinese-myths-games", "ancient-japan-games", "feudal-japan-games", "martial-arts-games", "middle-ages-games"],
     searchLabel: "Find ancient China games",
+  },
+  {
+    slug: "hip-hop-games",
+    title: "Best Hip-Hop Games - Rap, Beats and Street Culture",
+    description:
+      "The best hip-hop games and hip hop games: rap soundtracks, music-making, rhythm games and stories rooted in hip-hop culture. Find them by genre and platform.",
+    intro:
+      "Hip-hop games use the music in different ways. Some are rhythm or music-making games, some are action or sports games with rap soundtracks, and some tell stories rooted in hip-hop culture. When the soundtrack and the mechanics share the same energy, the result hits differently. Use the filters to choose between playing the music and living in it.",
+    filters: [
+      { category: "Keywords", id: 2949, name: "Hip-Hop" },
+    ],
+    relatedSlugs: ["music-rhythm-games", "in-game-radio-games", "rock-games", "j-pop-games", "great-soundtrack-games"],
+    searchLabel: "Find hip-hop games",
+  },
+  {
+    slug: "gothic-games",
+    title: "Best Gothic Games - Dark Castles, Cathedrals and Gothic Horror",
+    description:
+      "The best gothic games: dark castles, cathedrals, gothic horror and dark fantasy with a gothic look. Find gothic games by genre and mood.",
+    intro:
+      "Gothic games use ruined castles, cathedrals, candlelight and decay to set the tone before you touch a control. You will find gothic horror, dark fantasy and action games, and some with a vampire or haunted-manor story. The look and the feel are the same thing. Use the filters to choose between horror and action.",
+    filters: [
+      { category: "Keywords", id: 423, name: "Gothic" },
+    ],
+    relatedSlugs: ["atmospheric-horror-games", "dark-fantasy-rpg-games", "victorian-games", "creepy-games", "occult-games"],
+    searchLabel: "Find gothic games",
+  },
+  {
+    slug: "from-a-manga-games",
+    title: "Best Manga Games - Video Games Based on Manga Series",
+    description:
+      "The best manga games: video games based on manga series, from fighting and action games to RPGs and adventures. Find manga games by genre and platform.",
+    intro:
+      "Manga games adapt a series you may already love: fighting games, action and RPG adventures, and story games that retell the plot. The world is already built, so the question is how the game lets you step into it. Use the filters to choose a genre.",
+    filters: [
+      { category: "Keywords", id: 2648, name: "From a Manga" },
+    ],
+    relatedSlugs: ["from-a-comic-games", "from-a-cartoon-games", "from-a-book-games", "adapted-to-tv-games", "j-pop-games"],
+    searchLabel: "Find manga games",
+  },
+  {
+    slug: "greek-myths-games",
+    title: "Best Greek Mythology Games - Gods, Heroes and Monsters",
+    description:
+      "The best Greek mythology games: gods, heroes, monsters and the underworld in action games, RPGs and strategy. Find Greek myth games by genre and platform.",
+    intro:
+      "Greek mythology gives games gods, heroes, monsters, the underworld and moral conflicts older than the medium. You will find action games, role-playing games, strategy and roguelikes built on the myths. The best ones build mechanics that fit the spirit of the stories. Use the filters to choose a genre.",
+    filters: [
+      { category: "Keywords", id: 35, name: "Greek Myths" },
+    ],
+    relatedSlugs: ["norse-myths-games", "chinese-myths-games", "ancient-greece-games", "folk-tales-games", "fairy-tales-games"],
+    searchLabel: "Find Greek mythology games",
+  },
+  {
+    slug: "sports-manager-games",
+    title: "Best Sports Manager Games - Simulate, Manage, and Master",
+    description:
+      "The best sports manager games and sports management games: manage a team, train players, set tactics and run the club. Find online and offline sports manager games.",
+    intro:
+      "Sports manager games let you run a team in enough detail for the decisions to matter: scouting, training, tactics and finances. The best ones go deep enough that the simulation feels real, not like decoration on a generic management loop. Use the filters to choose a sport or a platform.",
+    filters: [
+      { category: "Keywords", id: 44173, name: "Sports Manager" },
+    ],
+    relatedSlugs: ["boxing-games", "wrestling-games", "bowling-games", "life-sim-games", "automation-games"],
+    searchLabel: "Find sports manager games",
   },
 ];
 

@@ -551,19 +551,6 @@ export const GENERATED_SEO_PAGES: SeoPage[] = [
     searchLabel: "Find dating sim games",
   },
   {
-    slug: "sports-manager-games",
-    title: "Best Sports Manager Games - Simulate, Manage, and Master",
-    description:
-      "Find the best sports manager games. Use GameFinder's simulation and genre filters to find Sports Manager games with the right depth and tone.",
-    intro:
-      "Sports Manager games let you manage a specific domain in enough detail for the decisions to matter. The best ones go deep enough that the simulation feels real — not just decorative dressing on a generic management loop.",
-    filters: [
-      { category: "Keywords", id: 44173, name: "Sports Manager" },
-    ],
-    relatedSlugs: ["cozy-farming-games", "relaxing-simulation-games", "city-builder-games"],
-    searchLabel: "Find sports manager games",
-  },
-  {
     slug: "gacha-games",
     title: "Best Gacha Games - Simulate, Manage, and Master",
     description:
@@ -1331,19 +1318,6 @@ export const GENERATED_SEO_PAGES: SeoPage[] = [
     searchLabel: "Find norse myths games",
   },
   {
-    slug: "greek-myths-games",
-    title: "Best Greek Myths Games - Legends Worth Playing",
-    description:
-      "Find the best greek myths games. Use GameFinder to filter by genre, tone, and mechanics to find Greek Myths games that earn the source material.",
-    intro:
-      "Greek Myths provides some of gaming's richest source material — a world with established rules, resonant figures, embedded conflicts, and moral logic that predates the game by centuries. The best entries earn the mythology by building mechanics that match the spirit of the material.",
-    filters: [
-      { category: "Keywords", id: 35, name: "Greek Myths" },
-    ],
-    relatedSlugs: ["story-rich-narrative-games", "medieval-rpg-games", "dark-fantasy-rpg-games"],
-    searchLabel: "Find greek myths games",
-  },
-  {
     slug: "chinese-myths-games",
     title: "Best Chinese Myths Games - Legends Worth Playing",
     description:
@@ -1394,19 +1368,6 @@ export const GENERATED_SEO_PAGES: SeoPage[] = [
     ],
     relatedSlugs: ["story-rich-narrative-games", "medieval-rpg-games", "dark-fantasy-rpg-games"],
     searchLabel: "Find occult games",
-  },
-  {
-    slug: "from-a-manga-games",
-    title: "Best Manga Games - Legends Worth Playing",
-    description:
-      "Find the best manga games. Use GameFinder to filter by genre, tone, and mechanics to find Manga games that earn the source material.",
-    intro:
-      "Games rooted in Manga carry the weight of their source material — and the good ones treat that as an asset rather than a burden. The world is already built; the design question is how to give players meaningful entry into it.",
-    filters: [
-      { category: "Keywords", id: 2648, name: "From a Manga" },
-    ],
-    relatedSlugs: ["medieval-rpg-games", "dark-fantasy-rpg-games", "fantasy-rpg-games"],
-    searchLabel: "Find manga games",
   },
   {
     slug: "true-story-games",
@@ -1682,19 +1643,6 @@ export const GENERATED_SEO_PAGES: SeoPage[] = [
     searchLabel: "Find low-poly games",
   },
   {
-    slug: "gothic-games",
-    title: "Best Gothic Games - Aesthetic With Meaning",
-    description:
-      "Find the best gothic games. Use GameFinder's keyword and mood filters alongside Gothic aesthetics to find games with visual coherence.",
-    intro:
-      "Gothic as a visual theme isn't decorative — it communicates tone, scale, and design intent before a player has touched a control. Games that execute it well make it inseparable from the experience: the look and the feel are the same thing.",
-    filters: [
-      { category: "Keywords", id: 423, name: "Gothic" },
-    ],
-    relatedSlugs: ["atmospheric-horror-games", "dark-fantasy-rpg-games", "cyberpunk-games"],
-    searchLabel: "Find gothic games",
-  },
-  {
     slug: "body-horror-games",
     title: "Best Body Horror Games - Aesthetic With Meaning",
     description:
@@ -1901,19 +1849,6 @@ export const GENERATED_SEO_PAGES: SeoPage[] = [
     ],
     relatedSlugs: ["cyberpunk-games", "story-rich-narrative-games", "open-world-exploration-games"],
     searchLabel: "Find heavy metal games",
-  },
-  {
-    slug: "hip-hop-games",
-    title: "Best Hip-Hop Games - Sound That Defines the Experience",
-    description:
-      "Find the best hip-hop games. Filter by genre and setting to find Hip-Hop games where the music is part of the design.",
-    intro:
-      "Music shapes how a game feels more than most players consciously register. Hip-Hop games have made a specific musical commitment — and when the soundtrack and mechanics are designed around the same energy, the result hits differently.",
-    filters: [
-      { category: "Keywords", id: 2949, name: "Hip-Hop" },
-    ],
-    relatedSlugs: ["story-rich-narrative-games", "open-world-exploration-games", "music-rhythm-games"],
-    searchLabel: "Find hip-hop games",
   },
   {
     slug: "j-pop-games",
