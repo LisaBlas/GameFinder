@@ -4,8 +4,9 @@
 Run with the venv outside the repo:
     ~/venvs/gsc/bin/python scripts/gsc-report.py [--days 90] [--ga4-property 123456789]
 
-Auth: service account JSON at ~/secrets/gsc-service-account.json (override with
-GSC_KEY_FILE). Scopes are read-only. The key is never printed or copied.
+Auth: OAuth token at ~/secrets/gsc-token.json, created once by
+scripts/gsc-login.py (override with GSC_TOKEN_FILE). Scopes are read-only. The
+token is never printed or copied.
 Output: CSV files in ~/seo-data/<date>/ (outside the repo, not committed).
 
 Search Console data lags ~2 days, so the window ends 3 days ago.
@@ -16,11 +17,12 @@ import datetime as dt
 import os
 import sys
 
-from google.oauth2 import service_account
+from google.auth.transport.requests import Request
+from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 
 SITE = "sc-domain:gamefinder-app.com"
-KEY = os.environ.get("GSC_KEY_FILE", os.path.expanduser("~/secrets/gsc-service-account.json"))
+TOKEN = os.environ.get("GSC_TOKEN_FILE", os.path.expanduser("~/secrets/gsc-token.json"))
 SCOPES = [
     "https://www.googleapis.com/auth/webmasters.readonly",
     "https://www.googleapis.com/auth/analytics.readonly",
@@ -126,9 +128,14 @@ def main():
     ap.add_argument("--ga4-property", default=os.environ.get("GA4_PROPERTY_ID"), help="GA4 numeric property ID")
     args = ap.parse_args()
 
-    if not os.path.exists(KEY):
-        sys.exit(f"Key file not found: {KEY}")
-    creds = service_account.Credentials.from_service_account_file(KEY, scopes=SCOPES)
+    if not os.path.exists(TOKEN):
+        sys.exit(f"Token not found: {TOKEN}. Run scripts/gsc-login.py first.")
+    creds = Credentials.from_authorized_user_file(TOKEN, SCOPES)
+    if not creds.valid:
+        creds.refresh(Request())
+        with open(TOKEN, "w") as f:
+            f.write(creds.to_json())
+        os.chmod(TOKEN, 0o600)
 
     end = dt.date.today() - dt.timedelta(days=3)
     start = end - dt.timedelta(days=args.days - 1)
