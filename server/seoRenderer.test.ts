@@ -146,3 +146,22 @@ test("guide pages without games show no affiliate note", () => {
   const html = renderSeoPage(page, [], new Map());
   assert.doesNotMatch(html, /class="affiliate-note"/);
 });
+
+test("games-like pages get nearby links, and guides link to overlapping games-like pages", () => {
+  const filter = (id: number, name: string) => ({ category: "Keywords" as const, id, name });
+  const like: SeoPage = { ...page, slug: "hades", kind: "like", title: "Games Like Hades (2026): Matched by Keywords", filters: [filter(35, "greek mythology")], relatedSlugs: [] };
+  const sibling: SeoPage = { ...like, slug: "kid-icarus", title: "Games Like Kid Icarus (2026): Matched by Keywords" };
+  const guide: SeoPage = { ...page, slug: "mythology-games", filters: [filter(35, "greek mythology")] };
+  const unrelated: SeoPage = { ...like, slug: "tetris", title: "Games Like Tetris (2026): Matched by Keywords", filters: [filter(999, "puzzle")] };
+  const pool = [guide, like, sibling, unrelated];
+
+  const likeHtml = renderSeoPage(like, undefined, undefined, pool);
+  assert.match(likeHtml, /href="https:\/\/gamefinder-app\.com\/games-like\/kid-icarus"/);
+  assert.match(likeHtml, /href="https:\/\/gamefinder-app\.com\/best\/mythology-games"/);
+  assert.doesNotMatch(likeHtml, /games-like\/tetris/);
+  assert.doesNotMatch(likeHtml, /class="waystone"[^>]*href="[^"]*games-like\/hades"/);
+
+  const guideHtml = renderSeoPage(guide, undefined, undefined, pool);
+  assert.match(guideHtml, /href="https:\/\/gamefinder-app\.com\/games-like\/hades"/);
+  assert.doesNotMatch(guideHtml, /games-like\/tetris/);
+});

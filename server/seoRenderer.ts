@@ -35,14 +35,64 @@ function filterChipHtml(filter: SeoFilter): string {
   </li>`;
 }
 
-function relatedLinkHtml(slug: string): string {
-  const page = SEO_PAGES.find((candidate) => candidate.slug === slug);
-  if (!page) return "";
-  const label = shortTitle(page).replace(/^Best\s+/, "").replace(/\s+Games$/, "");
+function waystoneHtml(page: SeoPage): string {
+  const label = shortTitle(page)
+    .replace(/\s*\(\d{4}\)/, "")
+    .replace(/^Best\s+/, "")
+    .replace(/\s+Games$/, "");
 
   return `<a href="${BASE_URL}${seoPagePath(page)}" class="waystone">
     <span>${escapeHtml(label)}</span><span aria-hidden="true">◆</span>
   </a>`;
+}
+
+/**
+ * How much two pages' searches overlap. Keywords and themes are specific, so they
+ * count fully; a shared genre alone ("Simulator") is too broad to justify a link.
+ */
+function overlapScore(a: SeoPage, b: SeoPage): number {
+  const included = (p: SeoPage) => p.filters.filter((f) => f.mode !== "exclude");
+  const bKeys = new Set(included(b).map((f) => `${f.category}:${f.id}`));
+  let score = 0;
+  for (const f of included(a)) {
+    if (!bKeys.has(`${f.category}:${f.id}`)) continue;
+    score += f.category === "Keywords" || f.category === "themes" ? 2 : 0.5;
+  }
+  return score;
+}
+
+/** Best-matching pages of one kind by filter overlap; ties break on slug so output is stable. */
+function topByOverlap(page: SeoPage, pool: SeoPage[], limit: number, exclude: Set<SeoPage>): SeoPage[] {
+  return pool
+    .filter((candidate) => candidate !== page && !exclude.has(candidate))
+    .map((candidate) => ({ candidate, score: overlapScore(page, candidate) }))
+    .filter(({ score }) => score >= 2)
+    .sort((x, y) => y.score - x.score || x.candidate.slug.localeCompare(y.candidate.slug))
+    .slice(0, limit)
+    .map(({ candidate }) => candidate);
+}
+
+/**
+ * "Nearby paths" for a page. /best/ guides keep their hand-picked links and gain a few
+ * /games-like/ pages; /games-like/ pages have no hand-picked links, so they get sibling
+ * games plus related guides. Without these, the /games-like/ pages had no inbound links
+ * outside the guide index.
+ */
+function relatedPages(page: SeoPage, pool: SeoPage[]): SeoPage[] {
+  const best = pool.filter((p) => p.kind !== "like");
+  const like = pool.filter((p) => p.kind === "like");
+  const picked = new Set<SeoPage>();
+  const out: SeoPage[] = [];
+  const add = (pages: SeoPage[]) => pages.forEach((p) => { if (!picked.has(p)) { picked.add(p); out.push(p); } });
+
+  if (page.kind === "like") {
+    add(topByOverlap(page, like, 3, picked));
+    add(topByOverlap(page, best, 4, picked));
+  } else {
+    add(page.relatedSlugs.flatMap((slug) => best.filter((p) => p.slug === slug)));
+    add(topByOverlap(page, like, 3, picked));
+  }
+  return out;
 }
 
 /** IGDB summaries read like encyclopedia intros: keep the first sentence or two, about two lines. */
@@ -166,11 +216,16 @@ function buildJsonLd(page: SeoPage, games?: CachedGame[]): string {
   return `<script type="application/ld+json">${safeJsonLd(collectionPage)}</script>\n<script type="application/ld+json">${safeJsonLd(webApp)}</script>`;
 }
 
-export function renderSeoPage(page: SeoPage, games?: CachedGame[], offers?: ReadonlyMap<string, { url: string; priceEur?: number }>): string {
+export function renderSeoPage(
+  page: SeoPage,
+  games?: CachedGame[],
+  offers?: ReadonlyMap<string, { url: string; priceEur?: number }>,
+  pool: SeoPage[] = ALL_SEO_PAGES,
+): string {
   const appUrl = buildAppUrl(page.filters);
   const canonicalUrl = `${BASE_URL}${seoPagePath(page)}`;
   const filterChips = page.filters.map(filterChipHtml).join("\n");
-  const relatedLinks = page.relatedSlugs.map(relatedLinkHtml).filter(Boolean).join("\n");
+  const relatedLinks = relatedPages(page, pool).map(waystoneHtml).join("\n");
   const jsonLd = buildJsonLd(page, games);
   const hasGames = Boolean(games?.length);
   const matchedFilters = page.filters.filter(filter => filter.mode !== "exclude");
