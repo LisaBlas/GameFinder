@@ -21,3 +21,4 @@
 - 2026-10-11-currently-switching-from-the-map-to.md
 - 2026-10-12-i-d-like-to-explain-to-users.md
 - 2026-11-13-work-on-trello-card-summarize-kinguin.md
+- 2026-12-06-direction-measure-what-earns-money-on.md
