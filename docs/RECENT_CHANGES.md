@@ -3,6 +3,11 @@
 Append what changed with date and a one-line summary. Prune entries older
 than 7 days.
 
+## 2026-12-09
+
+- Corrected the hidden-gem rules docstring to name the live
+  `scripts/build-hidden-gems.ts` build script.
+
 ## 2026-12-04
 
 - SEO guide game cards link to Steam and, with a feed match, Kinguin

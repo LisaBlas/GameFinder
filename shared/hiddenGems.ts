@@ -12,7 +12,7 @@
  *   evocative — at least one keyword says what the game is about or feels
  *              like (setting, aesthetic, culture), not only how it plays.
  *
- * Pure; scripts/build-hidden-gems.mts fetches the games and applies it.
+ * Pure; scripts/build-hidden-gems.ts fetches the games and applies it.
  */
 
 export interface GemGame {
